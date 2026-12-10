@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalar no iPhone | Catálogo Digital MF Sistemas Automotivos</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Saiba como instalar o Catálogo Digital da MF Freios no seu iPhone ou iPad. Adicione à tela de início como PWA sem ocupar memória.">
+  <meta name="keywords" content="MF Freios, Catálogo iPhone, PWA iOS, Instalar PWA, Autopeças, Monte Alto">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://rldonadon.github.io/catalogo-mf/logo.png">
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* Estilos específicos para a página do iOS/iPhone */
+    .ios-hero {
+      padding: 60px 0;
+      text-align: center;
+    }
+    .ios-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .ios-hero h1 {
+      font-size: 44px;
+      margin-bottom: 16px;
+    }
+    .ios-hero p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+    }
+    .btn-pwa-big {
+      font-size: 18px;
+      padding: 18px 36px;
+      margin-bottom: 12px;
+    }
+    .info-badge {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+    }
+    .ios-guide-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(21, 85, 165, 0.18);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      text-align: left;
+      margin: 40px 0;
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.04);
+    }
+    .ios-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+    .ios-icon-large {
+      font-size: 32px;
+    }
+    .ios-guide-card h3 {
+      font-size: 20px;
+    }
+    .ios-guide-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .pwa-steps {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--border-radius-sm);
+      padding: 20px;
+      border: 1px solid var(--border-color);
+    }
+    .pwa-steps ol {
+      margin-left: 20px;
+      color: var(--text-primary);
+    }
+    .pwa-steps li {
+      margin-bottom: 15px;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .pwa-steps li:last-child {
+      margin-bottom: 0;
+    }
+    .highlight-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .visual-helper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 13px;
+      margin: 0 4px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blur Elements -->
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <!-- Utility Bar (Cabeçalho Superior) -->
+  <div class="utility-bar">
+    <div class="container utility-container">
+      <div class="utility-left">
+        <span class="utility-item"><span class="icon">📍</span> Av. Dr. José de Paula Eduardo, 180 - Monte Alto - SP</span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
+      </div>
+      <div class="utility-right">
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank">WhatsApp Comercial</a></span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo-area">
+        <a href="./index.html" style="text-decoration: none; display: flex; align-items: center;">
+          <img src="images/logo.png" alt="MF Sistemas Automotivos" class="logo-img">
+        </a>
+      </div>
+      <nav>
+        <a href="./index.html#inicio" class="nav-link">Início</a>
+        <a href="./index.html#sobre" class="nav-link">Sobre Nós</a>
+        <a href="./downloads.html" class="nav-link">Downloads</a>
+        <a href="./index.html#informativos" class="nav-link">Informativos</a>
+        <a href="./catalogo_mf_2026.pdf" id="nav-pdf-link" class="nav-link" download>Catálogo PDF</a>
+        <a href="./index.html#contato" class="btn btn-sm btn-outline">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <section class="ios-hero">
+    <div class="container ios-container">
+      <div class="badge-new">🍏 Versão iPhone (iOS)</div>
+      <h1>Catálogo Digital para iPhone</h1>
+      <p>
+        Use o aplicativo no seu celular sem precisar de lojas de aplicativos e sem consumir o espaço de armazenamento do seu aparelho.
+      </p>
+      
+      <div>
+        <a href="https://rldonadon.github.io/catalogo-mf/" target="_blank" class="btn btn-accent btn-pwa-big">
+          🌐 Abrir Catálogo no Navegador
+        </a>
+      </div>
+      
+      <div class="info-badge">
+        📱 Tecnologia PWA: Funciona como um aplicativo comum no iOS
+      </div>
+
+      <!-- iOS Installation Steps -->
+      <div class="ios-guide-card">
+        <div class="ios-header">
+          <span class="ios-icon-large">📱</span>
+          <h3>Como adicionar à sua Tela de Início</h3>
+        </div>
+        <p>
+          Os aplicativos PWA no iPhone são instalados de forma simplificada diretamente pelo navegador padrão da Apple. Siga o passo a passo abaixo:
+        </p>
+        
+        <div class="pwa-steps">
+          <ol>
+            <li>Toque no botão <span class="highlight-text">"Abrir Catálogo no Navegador"</span> acima (ou abra o endereço pelo navegador <span class="highlight-text">Safari</span> do seu iPhone).</li>
+            <li>No Safari, toque no botão de <span class="highlight-text">Compartilhar</span> <span class="visual-helper">⎋</span> (o quadrado com uma seta para cima, localizado na barra inferior do aparelho).</li>
+            <li>No menu que se abre, role as opções um pouco para baixo e toque em <span class="highlight-text">"Adicionar à Tela de Início"</span> <span class="visual-helper">⊕</span>.</li>
+            <li>Dê um nome para o aplicativo (ex: "Catálogo MF") e toque em <span class="highlight-text">"Adicionar"</span> no canto superior direito da tela.</li>
+            <li>Pronto! O ícone da MF Freios estará na tela inicial do seu celular, funcionando como um app de bolso.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Guide Redirect Link -->
+      <p style="margin-top: 40px; font-size: 15px; color: var(--text-secondary);">
+        Prefere acessar em outras plataformas? <a href="./downloads.html" class="text-link">Voltar para opções de download</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer id="contato" style="margin-top: 80px;">
+    <div class="container footer-grid">
+      <!-- Info Column -->
+      <div class="footer-info">
+        <div class="logo-area">
+          <img src="images/logo.png" alt="MF Sistemas Automotivos" class="logo-img">
+        </div>
+        <p class="footer-about">
+          Especialista em componentes e reparos pneumáticos de freios automotivos industriais. Qualidade e confiabilidade em cada peça.
+        </p>
+        <p class="footer-copyright">
+          &copy; 2026 MF Freios. Todos os direitos reservados.
+        </p>
+      </div>
+
+      <!-- Contacts Column -->
+      <div class="footer-contacts">
+        <h4>Fale Conosco</h4>
+        <ul class="contacts-list">
+          <li>
+            <span class="contact-icon">📞</span>
+            <div>
+              <strong>Telefones:</strong>
+              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> / 
+              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">🟢</span>
+            <div>
+              <strong>WhatsApp Vendas:</strong>
+              <a href="https://wa.me/5516997310205" target="_blank" class="contact-link">(16) 99731-0205</a> / 
+              <a href="https://wa.me/5516996461443" target="_blank" class="contact-link">(16) 99646-1443</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">✉</span>
+            <div>
+              <strong>E-mail:</strong>
+              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Address Column -->
+      <div class="footer-address">
+        <h4>Localização</h4>
+        <p class="address-text">
+          Av. Dr. José de Paula Eduardo, nº 180<br>
+          Distrito Industrial - Monte Alto - SP<br>
+          CEP: 15910-458
+        </p>
+        <a href="https://www.google.com/maps/search/Av.+Dr.+José+de+Paula+Eduardo+180+Monte+Alto+SP" target="_blank" class="btn btn-sm btn-outline btn-block maps-btn">
+          📍 Ver no Google Maps
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Informativos Técnicos | MF Freios</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Confira dicas de manutenção mecânica, artigos técnicos sobre freios pesados e acesse os informativos técnicos oficiais da MF Freios.">
+  <meta name="keywords" content="Informativos MF Freios, Blog Autopeças, Dicas Manutenção Freio Ar, Secador APU Knorr, Regulagem Válvula Freio">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://rldonadon.github.io/catalogo-mf/logo.png">
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* Estilos específicos para a página do Blog */
+    .page-banner {
+      padding: 60px 0;
+      background: linear-gradient(135deg, rgba(21, 85, 165, 0.05) 0%, rgba(0, 132, 255, 0.02) 100%);
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .page-banner h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 50px;
+      margin-bottom: 80px;
+    }
+    
+    .blog-section-title {
+      font-size: 22px;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+    }
+    
+    /* Grid de Artigos do Blog */
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    
+    .article-post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      transition: var(--transition-normal);
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+    
+    .article-post-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(21, 85, 165, 0.04);
+    }
+    
+    .article-image-wrapper {
+      width: 240px;
+      height: 180px;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+    }
+    
+    .article-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .article-post-card:hover .article-img {
+      transform: scale(1.05);
+    }
+    
+    .article-content {
+      flex: 1;
+    }
+    
+    .article-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      font-weight: 500;
+    }
+    
+    .article-title {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+    
+    .article-excerpt {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    
+    /* Widget Lateral de Informativos Dinâmicos */
+    .sidebar-widget {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+    
+    .sidebar-widget h3 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+    
+    /* Ajuste para boletins dinâmicos na sidebar */
+    .sidebar-widget .bulletins-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    
+    .sidebar-widget .bulletin-card {
+      padding: 16px;
+      background: white;
+      border: 1px solid var(--border-color);
+    }
+    
+    .sidebar-widget .bulletin-title {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    
+    .sidebar-widget .bulletin-body {
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    
+    /* Responsividade */
+    @media (max-width: 992px) {
+      .blog-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .sidebar-widget {
+        position: static;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .article-post-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 20px;
+      }
+      .article-image-wrapper {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blur Elements -->
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <!-- Utility Bar (Cabeçalho Superior) -->
+  <div class="utility-bar">
+    <div class="container utility-container">
+      <div class="utility-left">
+        <span class="utility-item"><span class="icon">📍</span> Av. Dr. José de Paula Eduardo, 180 - Monte Alto - SP</span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
+      </div>
+      <div class="utility-right">
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank">WhatsApp Comercial</a></span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo-area">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+          <img src="images/logo.png" alt="MF Freios" class="logo-img">
+        </a>
+      </div>
+      
+      <!-- Botão Hambúrguer para Celular -->
+      <button class="mobile-menu-btn" aria-label="Abrir Menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+      
+      <!-- Menu de Navegação -->
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          
+          <li class="nav-item dropdown">
+            <a href="institucional.html" class="nav-link dropdown-toggle">Institucional <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
+              <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
+              <li><a href="institucional.html#respeito">Respeito Ao Cliente</a></li>
+              <li><a href="institucional.html#lgpd">LGPD</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a href="produtos.html" class="nav-link dropdown-toggle">Produtos <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+              <li><a href="downloads.html">Downloads de Catálogos</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a href="qualidade.html" class="nav-link dropdown-toggle">Qualidade <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="qualidade.html#certificacoes">Certificações</a></li>
+              <li><a href="qualidade.html#transparencia">Responsabilidade E Transparência</a></li>
+              <li><a href="qualidade.html#logistica">Logística</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item"><a href="representantes.html" class="nav-link">Representantes</a></li>
+          <li class="nav-item active"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="trabalhe-conosco.html" class="nav-link">Trabalhe Conosco</a></li>
+          
+          <li class="nav-item dropdown">
+            <a href="contato.html" class="nav-link dropdown-toggle">Contato <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="contato.html#localizacao">Localização</a></li>
+              <li><a href="contato.html#fale-conosco">Fale Conosco</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <div class="badge-new">Dicas & Informativos</div>
+      <h1>Blog Técnico</h1>
+      <p class="section-desc">Instruções de aplicação mecânica, boletins técnicos de novos itens e novidades da reposição pesada.</p>
+    </div>
+  </section>
+
+  <!-- Main Layout -->
+  <main class="container">
+    <div class="blog-layout">
+      <!-- Coluna Principal: Artigos de Destaque -->
+      <section class="articles-column">
+        <h2 class="blog-section-title">Artigos de Destaque</h2>
+        
+        <div class="articles-list">
+          <!-- Artigo 1 -->
+          <article class="article-post-card">
+            <div class="article-image-wrapper">
+              <img src="images/Instagram1.png" alt="Como Evitar Umidade no Sistema de Freio a Ar" class="article-img">
+            </div>
+            <div class="article-content">
+              <div class="article-meta">
+                <span>📅 15 Junho, 2026</span>
+                <span>🏷️ Dicas de Manutenção</span>
+                <span>👤 Engenharia MF Freios</span>
+              </div>
+              <h3 class="article-title">Como Evitar Umidade no Sistema de Freio a Ar</h3>
+              <p class="article-excerpt">
+                A presença de água nos reservatórios de ar de caminhões e ônibus é um dos principais fatores que causam oxidação prematura e falha das válvulas solenoides e pneumáticas. Saiba como a manutenção regular da válvula secadora APU e a troca programada do refil coalescente protegem o freio de serviço do seu veículo pesado.
+              </p>
+              <a href="institucional.html#respeito" class="btn btn-sm btn-outline">Drenar e Proteger</a>
+            </div>
+          </article>
+
+          <!-- Artigo 2 -->
+          <article class="article-post-card">
+            <div class="article-image-wrapper">
+              <img src="images/Instagram3.png" alt="Diferença de Durabilidade: Reparo Original vs. Paralelo" class="article-img">
+            </div>
+            <div class="article-content">
+              <div class="article-meta">
+                <span>📅 02 Junho, 2026</span>
+                <span>🏷️ Qualidade Industrial</span>
+                <span>👤 Metrologia & Qualidade</span>
+              </div>
+              <h3 class="article-title">Diferença de Durabilidade: Reparo Original vs. Paralelo</h3>
+              <p class="article-excerpt">
+                A calibração e a dureza das gaxetas e anéis de borracha são determinantes para a estanqueidade dos freios sob variações severas de temperatura. Entenda por que os reparos fabricados em elastômeros especiais e injetados sob controle milimétrico pela MF Freios evitam paradas não planejadas de frotas comerciais.
+              </p>
+              <a href="qualidade.html#certificacoes" class="btn btn-sm btn-outline">Ver Processo de Testes</a>
+            </div>
+          </article>
+
+          <!-- Artigo 3 -->
+          <article class="article-post-card">
+            <div class="article-image-wrapper">
+              <img src="images/Instagram4.png" alt="Válvula de Pedal Presa: Sintomas e Diagnósticos" class="article-img">
+            </div>
+            <div class="article-content">
+              <div class="article-meta">
+                <span>📅 20 Maio, 2026</span>
+                <span>🏷️ Diagnóstico de Falhas</span>
+                <span>👤 Suporte Técnico MF</span>
+              </div>
+              <h3 class="article-title">Válvula de Pedal Presa: Sintomas e Diagnósticos Rápidos</h3>
+              <p class="article-excerpt">
+                Você sabe identificar quando o problema de retorno lento do pedal de freio está na mola interna da válvula ou em contaminação por óleo e resíduos na linha de pressão? Analisamos os principais sinais de pane na válvula de pedal e como proceder para fazer uma substituição segura e rápida utilizando nossos kits de reposição homologados.
+              </p>
+              <a href="produtos.html#lancamentos" class="btn btn-sm btn-outline">Ver Reparo de Pedal</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Coluna Lateral: Boletins Dinâmicos via JSON -->
+      <aside class="sidebar-widget">
+        <h3>Boletins Informativos</h3>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5;">
+          Atualizações oficiais de catálogo e lançamentos técnicos sincronizados com nosso banco de dados em tempo real.
+        </p>
+        
+        <!-- Live Loading State -->
+        <div id="bulletins-loading" class="bulletins-loading">
+          <div class="spinner" style="width: 30px; height: 30px;"></div>
+          <p style="font-size:12px;">Sincronizando boletins...</p>
+        </div>
+
+        <!-- Bulletins Container -->
+        <div id="bulletins-container" class="bulletins-grid" style="display: none;">
+          <!-- Dynamic content will go here -->
+        </div>
+        
+        <!-- Fallback message if error or empty -->
+        <div id="bulletins-error" class="bulletins-error" style="display: none; padding: 20px; font-size: 13px;">
+          <p>Consulte os boletins diretamente em nosso <a href="https://rldonadon.github.io/catalogo-mf/" target="_blank" class="text-link">Catálogo PWA</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Contact & Footer Section -->
+  <footer id="contato">
+    <div class="container footer-grid">
+      <!-- Coluna 1: Info & Copyright -->
+      <div class="footer-info">
+        <div class="logo-area" style="margin-bottom: 16px;">
+          <img src="images/logo.png" alt="MF Freios" class="logo-img" style="filter: brightness(0) invert(1);">
+        </div>
+        <p class="footer-about">
+          Especialista em componentes e reparos pneumáticos de freios automotivos da linha pesada. Qualidade, precisão e confiabilidade em cada peça nacional.
+        </p>
+        <p class="footer-copyright">
+          &copy; 2026 MF Freios. Todos os direitos reservados.
+        </p>
+      </div>
+
+      <!-- Coluna 2: Navegação Institucional -->
+      <div class="footer-links-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
+          <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
+          <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+          <li><a href="representantes.html">Representantes</a></li>
+          <li><a href="blog.html">Blog & Informativos</a></li>
+          <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Qualidade & Compliance -->
+      <div class="footer-links-col">
+        <h4>Compliance & Qualidade</h4>
+        <ul>
+          <li><a href="qualidade.html#certificacoes">Nossa Qualidade</a></li>
+          <li><a href="qualidade.html#transparencia">Responsabilidade Social</a></li>
+          <li><a href="qualidade.html#logistica">Logística Integrada</a></li>
+          <li><a href="institucional.html#lgpd">Canal LGPD</a></li>
+          <li><a href="downloads.html">Downloads de Catálogos</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 4: Contatos & Localização -->
+      <div class="footer-contacts">
+        <h4>Fale Conosco</h4>
+        <ul class="contacts-list">
+          <li>
+            <span class="contact-icon">📞</span>
+            <div>
+              <strong>Telefones:</strong><br>
+              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> / 
+              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">🟢</span>
+            <div>
+              <strong>WhatsApp Vendas:</strong><br>
+              <a href="https://wa.me/5516997310205" target="_blank" class="contact-link">(16) 99731-0205</a> / 
+              <a href="https://wa.me/5516996461443" target="_blank" class="contact-link">(16) 99646-1443</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">✉</span>
+            <div>
+              <strong>E-mail:</strong><br>
+              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Endereço:</strong><br>
+              <span class="contact-link" style="font-size: 13px;">Av. Dr. José de Paula Eduardo, nº 180 - Distrito Industrial, Monte Alto - SP, CEP: 15910-458</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

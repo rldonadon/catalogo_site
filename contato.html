@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato e Localização | MF Freios</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Entre em contato com a equipe de vendas ou suporte técnico da MF Freios, envie sua mensagem ou localize nossa fábrica em Monte Alto-SP.">
+  <meta name="keywords" content="Contato MF Freios, WhatsApp Vendas MF Freios, Endereço Fábrica MF Freios, Fale Conosco Autopeças">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://rldonadon.github.io/catalogo-mf/logo.png">
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* Estilos específicos para a página de Contato */
+    .page-banner {
+      padding: 60px 0;
+      background: linear-gradient(135deg, rgba(21, 85, 165, 0.05) 0%, rgba(0, 132, 255, 0.02) 100%);
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .page-banner h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      margin-bottom: 80px;
+      align-items: start;
+    }
+    
+    .contact-details h2 {
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+    
+    .contact-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+    
+    /* Canais Diretos (WhatsApp e Fone) */
+    .direct-channels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .channel-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      text-align: center;
+      transition: var(--transition-normal);
+    }
+    
+    .channel-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+    
+    .channel-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    
+    .channel-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    
+    .channel-card a {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    /* Bloco da Localização */
+    .map-box {
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+      margin-top: 30px;
+      background: white;
+    }
+    
+    .map-info {
+      padding: 24px;
+    }
+    
+    .map-iframe {
+      width: 100%;
+      height: 250px;
+      border: none;
+      display: block;
+    }
+    
+    /* Card de Formulário */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+      backdrop-filter: blur(12px);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      background: white;
+      font-family: var(--font-main);
+      font-size: 14.5px;
+      color: var(--text-primary);
+      transition: var(--transition-fast);
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 85, 165, 0.1);
+    }
+    
+    /* Responsividade */
+    @media (max-width: 992px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .direct-channels {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blur Elements -->
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <!-- Utility Bar (Cabeçalho Superior) -->
+  <div class="utility-bar">
+    <div class="container utility-container">
+      <div class="utility-left">
+        <span class="utility-item"><span class="icon">📍</span> Av. Dr. José de Paula Eduardo, 180 - Monte Alto - SP</span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
+      </div>
+      <div class="utility-right">
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank">WhatsApp Comercial</a></span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo-area">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+          <img src="images/logo.png" alt="MF Freios" class="logo-img">
+        </a>
+      </div>
+      
+      <!-- Botão Hambúrguer para Celular -->
+      <button class="mobile-menu-btn" aria-label="Abrir Menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+      
+      <!-- Menu de Navegação -->
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          
+          <li class="nav-item dropdown">
+            <a href="institucional.html" class="nav-link dropdown-toggle">Institucional <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
+              <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
+              <li><a href="institucional.html#respeito">Respeito Ao Cliente</a></li>
+              <li><a href="institucional.html#lgpd">LGPD</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a href="produtos.html" class="nav-link dropdown-toggle">Produtos <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+              <li><a href="downloads.html">Downloads de Catálogos</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a href="qualidade.html" class="nav-link dropdown-toggle">Qualidade <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="qualidade.html#certificacoes">Certificações</a></li>
+              <li><a href="qualidade.html#transparencia">Responsabilidade E Transparência</a></li>
+              <li><a href="qualidade.html#logistica">Logística</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item"><a href="representantes.html" class="nav-link">Representantes</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="trabalhe-conosco.html" class="nav-link">Trabalhe Conosco</a></li>
+          
+          <li class="nav-item dropdown active">
+            <a href="contato.html" class="nav-link dropdown-toggle">Contato <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="contato.html#localizacao">Localização</a></li>
+              <li><a href="contato.html#fale-conosco">Fale Conosco</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <div class="badge-new">Canais de Atendimento</div>
+      <h1>Contato</h1>
+      <p class="section-desc">Fale com nossa equipe de vendas, tire dúvidas técnicas ou localize nossa fábrica em Monte Alto-SP.</p>
+    </div>
+  </section>
+
+  <!-- Main Layout -->
+  <main class="container">
+    <div class="contact-layout">
+      <!-- Coluna Esquerda: Informações & Mapa -->
+      <div class="contact-details">
+        <h2>Fale Diretamente Conosco</h2>
+        <p class="contact-text">
+          Precisa de suporte imediato sobre nossos reparos de freio? Utilize nossos canais rápidos de faturamento ou suporte técnico via WhatsApp.
+        </p>
+        
+        <div class="direct-channels">
+          <div class="channel-card">
+            <span class="channel-icon">🟢</span>
+            <h3>WhatsApp Vendas</h3>
+            <a href="https://wa.me/5516997310205" target="_blank">(16) 99731-0205</a>
+          </div>
+          
+          <div class="channel-card">
+            <span class="channel-icon">🟢</span>
+            <h3>WhatsApp Suporte</h3>
+            <a href="https://wa.me/5516996461443" target="_blank">(16) 99646-1443</a>
+          </div>
+        </div>
+
+        <!-- Localização -->
+        <div id="localizacao" style="padding-top: 20px;">
+          <h2>Localização da Fábrica</h2>
+          <div class="map-box">
+            <!-- Iframe do Google Maps correspondente à Av Dr Jose de Paula Eduardo 180, Monte Alto SP -->
+            <iframe class="map-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3715.4283115456427!2d-48.49884502390499!3d-21.254502580450998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b953d61b36bb33%3A0x6bfe73f8a0026e63!2sAv.%20Dr.%20Jos%C3%A9%20de%20Paula%20Eduardo%2C%20180%2C%20Monte%20Alto%20-%20SP%2C%2015910-458!5e0!3m2!1spt-BR!2sbr!4v1719777777777!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+            <div class="map-info">
+              <p style="font-size: 14.5px; color: var(--text-primary); font-weight: 700; margin-bottom: 8px;">MF Sistemas Automotivos LTDA</p>
+              <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
+                Av. Dr. José de Paula Eduardo, nº 180 - Distrito Industrial<br>
+                Monte Alto - SP | CEP: 15910-458
+              </p>
+              <p style="font-size: 13px; color: var(--text-muted); margin-top: 12px;">
+                🕒 <strong>Horário de Funcionamento:</strong> Segunda a Sexta, das 07h30 às 17h30.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Formulário Fale Conosco -->
+      <div class="form-card" id="contact-form-container">
+        <h3 id="fale-conosco" style="margin-bottom: 20px; font-size: 20px; color: var(--text-primary);">Envie uma Mensagem</h3>
+        
+        <form id="contact-us-form">
+          <div class="form-group">
+            <label for="contact-name">Nome Completo *</label>
+            <input type="text" id="contact-name" class="form-control" placeholder="Seu nome completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">E-mail *</label>
+            <input type="email" id="contact-email" class="form-control" placeholder="exemplo@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-phone">Telefone / WhatsApp *</label>
+            <input type="tel" id="contact-phone" class="form-control" placeholder="(16) 99999-9999" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject">Assunto *</label>
+            <select id="contact-subject" class="form-control" required>
+              <option value="">Selecione o departamento...</option>
+              <option value="vendas">Comercial & Vendas</option>
+              <option value="suporte">Suporte Técnico</option>
+              <option value="financeiro">Financeiro / Faturamento</option>
+              <option value="representante">Quero ser um Representante</option>
+              <option value="outros">Outros Assuntos</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Mensagem *</label>
+            <textarea id="contact-message" class="form-control" rows="5" placeholder="Descreva sua solicitação com detalhes..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Enviar Mensagem</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Contact & Footer Section -->
+  <footer id="contato">
+    <div class="container footer-grid">
+      <!-- Coluna 1: Info & Copyright -->
+      <div class="footer-info">
+        <div class="logo-area" style="margin-bottom: 16px;">
+          <img src="images/logo.png" alt="MF Freios" class="logo-img" style="filter: brightness(0) invert(1);">
+        </div>
+        <p class="footer-about">
+          Especialista em componentes e reparos pneumáticos de freios automotivos da linha pesada. Qualidade, precisão e confiabilidade em cada peça nacional.
+        </p>
+        <p class="footer-copyright">
+          &copy; 2026 MF Freios. Todos os direitos reservados.
+        </p>
+      </div>
+
+      <!-- Coluna 2: Navegação Institucional -->
+      <div class="footer-links-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
+          <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
+          <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+          <li><a href="representantes.html">Representantes</a></li>
+          <li><a href="blog.html">Blog & Informativos</a></li>
+          <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Qualidade & Compliance -->
+      <div class="footer-links-col">
+        <h4>Compliance & Qualidade</h4>
+        <ul>
+          <li><a href="qualidade.html#certificacoes">Nossa Qualidade</a></li>
+          <li><a href="qualidade.html#transparencia">Responsabilidade Social</a></li>
+          <li><a href="qualidade.html#logistica">Logística Integrada</a></li>
+          <li><a href="institucional.html#lgpd">Canal LGPD</a></li>
+          <li><a href="downloads.html">Downloads de Catálogos</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 4: Contatos & Localização -->
+      <div class="footer-contacts">
+        <h4>Fale Conosco</h4>
+        <ul class="contacts-list">
+          <li>
+            <span class="contact-icon">📞</span>
+            <div>
+              <strong>Telefones:</strong><br>
+              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> / 
+              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">🟢</span>
+            <div>
+              <strong>WhatsApp Vendas:</strong><br>
+              <a href="https://wa.me/5516997310205" target="_blank" class="contact-link">(16) 99731-0205</a> / 
+              <a href="https://wa.me/5516996461443" target="_blank" class="contact-link">(16) 99646-1443</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">✉</span>
+            <div>
+              <strong>E-mail:</strong><br>
+              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Endereço:</strong><br>
+              <span class="contact-link" style="font-size: 13px;">Av. Dr. José de Paula Eduardo, nº 180 - Distrito Industrial, Monte Alto - SP, CEP: 15910-458</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  
+  <script>
+    // Lógica de tratamento de envio do formulário de contato com feedback
+    document.addEventListener('DOMContentLoaded', () => {
+      const contactForm = document.getElementById('contact-us-form');
+      const container = document.getElementById('contact-form-container');
+      
+      if (contactForm && container) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          const btn = contactForm.querySelector('button[type="submit"]');
+          btn.innerText = 'Enviando sua mensagem...';
+          btn.disabled = true;
+          
+          setTimeout(() => {
+            container.innerHTML = `
+              <div style="text-align: center; border: 1px solid var(--success); background: var(--success-glow); border-radius: var(--border-radius); padding: 40px 20px;">
+                <div style="font-size: 48px; margin-bottom: 16px;">✉️</div>
+                <h3 style="color: var(--success); margin-bottom: 12px; font-size: 22px;">Mensagem Enviada!</h3>
+                <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; max-width: 400px; margin: 0 auto 24px auto;">
+                  Agradecemos seu contato. Sua mensagem foi encaminhada ao departamento responsável. Nossa equipe responderá sua solicitação o mais breve possível no e-mail ou telefone informado.
+                </p>
+                <button onclick="window.location.reload();" class="btn btn-primary btn-sm">Enviar Nova Mensagem</button>
+              </div>
+            `;
+          }, 1500);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

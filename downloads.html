@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Downloads - MF Freios</title>
+  <meta name="description" content="Baixe os catálogos oficiais da MF Freios. Aplicativo digital para Windows, Android, iPhone PWA e arquivo PDF completo.">
+  <meta name="keywords" content="MF Freios, Downloads, Catalogo Digital, Aplicativo, PDF, Windows, Android, PWA">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://rldonadon.github.io/catalogo-mf/logo.png">
+  
+  <!-- Google Fonts (Poppins & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet Principal -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Estilos Específicos para a Página de Downloads -->
+  <style>
+    .downloads-layout {
+      padding: 80px 0;
+    }
+    
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+    
+    .download-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: var(--transition-normal);
+      position: relative;
+    }
+    
+    .download-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(21, 85, 165, 0.05);
+    }
+    
+    .download-icon {
+      font-size: 48px;
+      margin-bottom: 24px;
+      width: 80px;
+      height: 80px;
+      background: rgba(21, 85, 165, 0.05);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(21, 85, 165, 0.1);
+    }
+    
+    .download-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    
+    .download-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    
+    .download-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    
+    .download-features li {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .download-features li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: bold;
+    }
+    
+    .btn-download-action {
+      margin-top: auto;
+      width: 100%;
+    }
+    
+    /* Central de Guias Passo a Passo */
+    .guides-section {
+      background: #f8fafc;
+      padding: 80px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .guide-tabs-container {
+      max-width: 900px;
+      margin: 40px auto 0 auto;
+    }
+    
+    .guide-nav {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    
+    .guide-tab-btn {
+      background: white;
+      border: 1.5px solid var(--border-color);
+      padding: 12px 24px;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .guide-tab-btn:hover {
+      border-color: var(--primary-glow);
+      color: var(--primary);
+    }
+    
+    .guide-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 15px rgba(21, 85, 165, 0.15);
+    }
+    
+    .guide-content-pane {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+      display: none;
+    }
+    
+    .guide-content-pane.active {
+      display: block;
+    }
+    
+    .guide-steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    .guide-step-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    
+    .guide-step-num {
+      background: rgba(21, 85, 165, 0.08);
+      color: var(--primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    
+    .guide-step-text h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    
+    .guide-step-text p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+    
+    @media (max-width: 768px) {
+      .downloads-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .guide-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .guide-content-pane {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Utility Bar (Cabeçalho Superior) -->
+  <div class="utility-bar">
+    <div class="container utility-container">
+      <div class="utility-info">
+        <span>📍 Av. Dr. José de Paula Eduardo, nº 180 - Monte Alto - SP</span>
+        <span class="separator">|</span>
+        <span>✉ vendas.mffreios@gmail.com</span>
+      </div>
+      <div class="utility-contact">
+        <a href="https://wa.me/5516997310205" target="_blank" class="utility-wa-link">🟢 WhatsApp Vendas: (16) 99731-0205</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="main-header">
+    <div class="container header-container">
+      <div class="logo-area">
+        <a href="index.html">
+          <img src="images/logo_horizontal.png" alt="MF Freios" class="logo-img">
+        </a>
+      </div>
+      
+      <!-- Botão Hambúrguer para Celular -->
+      <button class="mobile-menu-btn" aria-label="Abrir Menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+      
+      <!-- Menu de Navegação -->
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          
+          <li class="nav-item dropdown">
+            <a href="institucional.html" class="nav-link dropdown-toggle">Institucional <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
+              <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
+              <li><a href="institucional.html#respeito">Respeito Ao Cliente</a></li>
+              <li><a href="institucional.html#lgpd">LGPD</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown active">
+            <a href="produtos.html" class="nav-link dropdown-toggle">Produtos <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+              <li><a href="downloads.html">Downloads de Catálogos</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a href="qualidade.html" class="nav-link dropdown-toggle">Qualidade <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="qualidade.html#certificacoes">Certificações</a></li>
+              <li><a href="qualidade.html#transparencia">Responsabilidade E Transparência</a></li>
+              <li><a href="qualidade.html#logistica">Logística</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item"><a href="representantes.html" class="nav-link">Representantes</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="trabalhe-conosco.html" class="nav-link">Trabalhe Conosco</a></li>
+          
+          <li class="nav-item dropdown">
+            <a href="contato.html" class="nav-link dropdown-toggle">Contato <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="contato.html#localizacao">Localização</a></li>
+              <li><a href="contato.html#fale-conosco">Fale Conosco</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <div class="badge-new">Downloads</div>
+      <h1>Central de Catálogos</h1>
+      <p class="section-desc">Escolha a versão ideal para o seu uso diário e tenha acesso instantâneo ao portfólio completo.</p>
+    </div>
+  </section>
+
+  <!-- Seção Principal de Downloads -->
+  <main class="container downloads-layout">
+    <div class="downloads-grid">
+      
+      <!-- Card: Catálogo Digital Windows -->
+      <div class="download-card">
+        <div class="download-icon">💻</div>
+        <h3>Catálogo Digital (Windows)</h3>
+        <p>Instale o aplicativo completo no seu computador de escritório ou balcão de vendas. Pesquisa inteligente e visualização técnica expandida.</p>
+        <ul class="download-features">
+          <li>Instalador rápido completo de 64 bits</li>
+          <li>Funciona offline após a primeira carga</li>
+          <li>Atualizações automáticas em segundo plano</li>
+        </ul>
+        <a href="windows.html" class="btn btn-primary btn-download-action">
+          Instalar no Computador
+        </a>
+      </div>
+
+      <!-- Card: Catálogo Digital Android -->
+      <div class="download-card">
+        <div class="download-icon">🤖</div>
+        <h3>Catálogo Digital (Android)</h3>
+        <p>Leve nosso catálogo na palma da sua mão na rua. Excelente para vendedores externos, mecânicos e consultores de autopeças pesadas.</p>
+        <ul class="download-features">
+          <li>Disponível oficialmente na Google Play</li>
+          <li>Suporte rápido direto via WhatsApp</li>
+          <li>Super leve e compatível com celulares e tablets</li>
+        </ul>
+        <a href="https://play.google.com/store/apps/details?id=com.mfsistemas.catalogo" target="_blank" class="btn btn-outline btn-download-action">
+          Baixar na Google Play
+        </a>
+      </div>
+
+      <!-- Card: Catálogo Digital iOS (PWA) -->
+      <div class="download-card">
+        <div class="download-icon">📱</div>
+        <h3>Aplicativo iPhone (PWA)</h3>
+        <p>Acesse instantaneamente o catálogo no seu iPhone sem gastar espaço em disco ou memória. Roda através do Safari como app nativo.</p>
+        <ul class="download-features">
+          <li>Acesso imediato pelo navegador web</li>
+          <li>Ícone personalizado direto na tela inicial</li>
+          <li>Não requer atualizações na App Store</li>
+        </ul>
+        <a href="ios.html" class="btn btn-accent btn-download-action">
+          Instruções para iPhone
+        </a>
+      </div>
+
+      <!-- Card: Catálogo Físico em PDF -->
+      <div class="download-card">
+        <div class="download-icon">📄</div>
+        <h3>Catálogo Geral em PDF (2026)</h3>
+        <p>Versão estática fiel à versão impressa de mesa da fábrica. Ideal para arquivamento digital, impressões físicas e envio rápido por e-mail.</p>
+        <ul class="download-features">
+          <li>Download completo em arquivo único PDF</li>
+          <li>Desenhos técnicos e dimensões exatas</li>
+          <li>Tabela de conversão com códigos originais</li>
+        </ul>
+        <a href="./catalogo_mf_2026.pdf" class="btn btn-outline btn-download-action" download>
+          📥 Download PDF Completo (2026)
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Seção de Instruções Passo a Passo -->
+  <section class="guides-section" id="guias-instalacao">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tagline">Ajuda Técnica</span>
+        <h2>Instruções de Instalação</h2>
+        <p class="section-desc">Consulte o guia simplificado de cada plataforma para instalar o aplicativo de forma correta.</p>
+      </div>
+
+      <div class="guide-tabs-container">
+        <!-- Navegação das Abas -->
+        <div class="guide-nav">
+          <button class="guide-tab-btn active" data-target="guide-win">💻 Windows Desktop</button>
+          <button class="guide-tab-btn" data-target="guide-droid">🤖 Android App</button>
+          <button class="guide-tab-btn" data-target="guide-ios">📱 iPhone (PWA)</button>
+        </div>
+
+        <!-- Conteúdo: Windows -->
+        <div class="guide-content-pane active" id="guide-win">
+          <ul class="guide-steps-list">
+            <li class="guide-step-item">
+              <span class="guide-step-num">1</span>
+              <div class="guide-step-text">
+                <h4>Faça o Download do Instalador</h4>
+                <p>Clique em "Instalar no Computador" na seção acima ou acesse a página de ajuda para baixar o instalador oficial <code>.exe</code>.</p>
+              </div>
+            </li>
+            <li class="guide-step-item">
+              <span class="guide-step-num">2</span>
+              <div class="guide-step-text">
+                <h4>Execute o Arquivo</h4>
+                <p>Dê um duplo clique no arquivo baixado (geralmente na sua pasta "Downloads"). Se o Windows SmartScreen exibir um aviso, clique em "Mais informações" e depois em "Executar assim mesmo".</p>
+              </div>
+            </li>
+            <li class="guide-step-item">
+              <span class="guide-step-num">3</span>
+              <div class="guide-step-text">
+                <h4>Tudo Pronto!</h4>
+                <p>O catálogo iniciará sozinho e adicionará um atalho oficial na sua Área de Trabalho. A sincronização de peças iniciará de forma automática com a internet ativa.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Conteúdo: Android -->
+        <div class="guide-content-pane" id="guide-droid">
+          <ul class="guide-steps-list">
+            <li class="guide-step-item">
+              <span class="guide-step-num">1</span>
+              <div class="guide-step-text">
+                <h4>Acesse a Play Store</h4>
+                <p>Abra a Google Play Store no seu celular e pesquise por "MF Freios" ou use o link de acesso direto acima.</p>
+              </div>
+            </li>
+            <li class="guide-step-item">
+              <span class="guide-step-num">2</span>
+              <div class="guide-step-text">
+                <h4>Clique em Instalar</h4>
+                <p>Aperte o botão verde de instalação oficial. O download iniciará e o aplicativo criará automaticamente um ícone em sua gaveta de apps.</p>
+              </div>
+            </li>
+            <li class="guide-step-item">
+              <span class="guide-step-num">3</span>
+              <div class="guide-step-text">
+                <h4>Ativação Fácil</h4>
+                <p>Abra o aplicativo. O sistema solicitará uma rápida conexão com a internet para atualizar as peças pela primeira vez.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Conteúdo: iOS -->
+        <div class="guide-content-pane" id="guide-ios">
+          <ul class="guide-steps-list">
+            <li class="guide-step-item">
+              <span class="guide-step-num">1</span>
+              <div class="guide-step-text">
+                <h4>Abra no Safari</h4>
+                <p>Acesse o endereço <a href="https://rldonadon.github.io/catalogo-mf/" target="_blank" class="text-link">rldonadon.github.io/catalogo-mf</a> utilizando obrigatoriamente o navegador **Safari** no seu iPhone.</p>
+              </div>
+            </li>
+            <li class="guide-step-item">
+              <span class="guide-step-num">2</span>
+              <div class="guide-step-text">
+                <h4>Toque em Compartilhar</h4>
+                <p>No painel inferior do Safari, clique no botão de compartilhamento (representado por um ícone de caixa com seta para cima).</p>
+              </div>
+            </li>
+            <li class="guide-step-item">
+              <span class="guide-step-num">3</span>
+              <div class="guide-step-text">
+                <h4>Adicione à Tela de Início</h4>
+                <p>Role o menu flutuante para baixo e toque em **"Adicionar à Tela de Início"**. Confirme e o ícone do Catálogo MF será fixado como um app normal no seu celular.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer id="contato">
+    <div class="container footer-grid">
+      <!-- Coluna 1: Info & Copyright -->
+      <div class="footer-info">
+        <div class="logo-area" style="margin-bottom: 16px;">
+          <img src="images/logo.png" alt="MF Freios" class="logo-img" style="filter: brightness(0) invert(1);">
+        </div>
+        <p class="footer-about">
+          Especialista em componentes e reparos pneumáticos de freios automotivos da linha pesada. Qualidade, precisão e confiabilidade em cada peça nacional.
+        </p>
+        <p class="footer-copyright">
+          &copy; 2026 MF Freios. Todos os direitos reservados.
+        </p>
+      </div>
+
+      <!-- Coluna 2: Navegação Institucional -->
+      <div class="footer-links-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
+          <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
+          <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+          <li><a href="representantes.html">Representantes</a></li>
+          <li><a href="blog.html">Blog & Informativos</a></li>
+          <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Qualidade & Compliance -->
+      <div class="footer-links-col">
+        <h4>Compliance & Qualidade</h4>
+        <ul>
+          <li><a href="qualidade.html#certificacoes">Nossa Qualidade</a></li>
+          <li><a href="qualidade.html#transparencia">Responsabilidade Social</a></li>
+          <li><a href="qualidade.html#logistica">Logística Integrada</a></li>
+          <li><a href="institucional.html#lgpd">Canal LGPD</a></li>
+          <li><a href="downloads.html">Downloads de Catálogos</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 4: Contatos & Localização -->
+      <div class="footer-contacts">
+        <h4>Fale Conosco</h4>
+        <ul class="contacts-list">
+          <li>
+            <span class="contact-icon">📞</span>
+            <div>
+              <strong>Telefones:</strong><br>
+              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> / 
+              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">🟢</span>
+            <div>
+              <strong>WhatsApp Vendas:</strong><br>
+              <a href="https://wa.me/5516997310205" target="_blank" class="contact-link">(16) 99731-0205</a> / 
+              <a href="https://wa.me/5516996461443" target="_blank" class="contact-link">(16) 99646-1443</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">✉</span>
+            <div>
+              <strong>E-mail:</strong><br>
+              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Endereço:</strong><br>
+              <span class="contact-link" style="font-size: 13px;">Av. Dr. José de Paula Eduardo, nº 180 - Distrito Industrial, Monte Alto - SP, CEP: 15910-458</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script>
+    // Lógica para alternar as abas de guias de instalação de forma dinâmica
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabBtns = document.querySelectorAll('.guide-tab-btn');
+      const contentPanes = document.querySelectorAll('.guide-content-pane');
+      
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Desativa botões e abas ativas
+          tabBtns.forEach(b => b.classList.remove('active'));
+          contentPanes.forEach(pane => pane.classList.remove('active'));
+          
+          // Ativa o botão clicado
+          btn.classList.add('active');
+          
+          // Ativa a aba de conteúdo correspondente
+          const targetId = btn.getAttribute('data-target');
+          const targetPane = document.getElementById(targetId);
+          if (targetPane) {
+            targetPane.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

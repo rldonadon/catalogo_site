@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institucional | MF Freios</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Conheça a história da MF Freios, nossa estrutura fabril de alta precisão em Monte Alto-SP, compromisso com o cliente, conformidade com a LGPD.">
+  <meta name="keywords" content="MF Freios, Quem Somos, Estrutura Fabril, LGPD, Autopeças, Reparo de Válvulas">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://rldonadon.github.io/catalogo-mf/logo.png">
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* Estilos específicos para a página Institucional */
+    .page-banner {
+      padding: 60px 0;
+      background: linear-gradient(135deg, rgba(21, 85, 165, 0.05) 0%, rgba(0, 132, 255, 0.02) 100%);
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .page-banner h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    
+    /* Menu Lateral de Âncoras */
+    .institucional-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 50px;
+      margin-bottom: 80px;
+      align-items: start;
+    }
+    
+    .sidebar-menu {
+      position: sticky;
+      top: 100px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+      backdrop-filter: blur(12px);
+    }
+    
+    .sidebar-menu h3 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .sidebar-list {
+      list-style: none;
+    }
+    
+    .sidebar-list li {
+      margin-bottom: 8px;
+    }
+    
+    .sidebar-list li:last-child {
+      margin-bottom: 0;
+    }
+    
+    .sidebar-link {
+      display: block;
+      padding: 10px 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--border-radius-sm);
+      transition: var(--transition-fast);
+    }
+    
+    .sidebar-link:hover, .sidebar-link.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    /* Seções de Conteúdo */
+    .inst-section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .inst-section:last-of-type {
+      border-bottom: none;
+    }
+    
+    .inst-section h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .inst-section h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 24px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    
+    .inst-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    
+    /* Grid da Estrutura Fabril */
+    .factory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 30px;
+    }
+    
+    .factory-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      transition: var(--transition-normal);
+    }
+    
+    .factory-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(21, 85, 165, 0.04);
+    }
+    
+    .factory-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      background: rgba(21, 85, 165, 0.05);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+    
+    .factory-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+    
+    .factory-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    /* Formulário Ética */
+    .ethics-form-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-top: 30px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      background: white;
+      font-family: var(--font-main);
+      font-size: 14.5px;
+      color: var(--text-primary);
+      transition: var(--transition-fast);
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 85, 165, 0.1);
+    }
+    
+    /* Responsividade */
+    @media (max-width: 992px) {
+      .institucional-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .sidebar-menu {
+        position: static;
+        margin-bottom: 20px;
+      }
+      .sidebar-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .sidebar-list li {
+        margin-bottom: 0;
+        flex-grow: 1;
+      }
+      .sidebar-link {
+        text-align: center;
+      }
+      .factory-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blur Elements -->
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <!-- Utility Bar (Cabeçalho Superior) -->
+  <div class="utility-bar">
+    <div class="container utility-container">
+      <div class="utility-left">
+        <span class="utility-item"><span class="icon">📍</span> Av. Dr. José de Paula Eduardo, 180 - Monte Alto - SP</span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
+      </div>
+      <div class="utility-right">
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank">WhatsApp Comercial</a></span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo-area">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+          <img src="images/logo.png" alt="MF Freios" class="logo-img">
+        </a>
+      </div>
+      
+      <!-- Botão Hambúrguer para Celular -->
+      <button class="mobile-menu-btn" aria-label="Abrir Menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+      
+      <!-- Menu de Navegação -->
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          
+          <li class="nav-item dropdown active">
+            <a href="institucional.html" class="nav-link dropdown-toggle">Institucional <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
+              <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
+              <li><a href="institucional.html#respeito">Compromisso com o Cliente</a></li>
+              <li><a href="institucional.html#lgpd">LGPD</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a href="produtos.html" class="nav-link dropdown-toggle">Produtos <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+              <li><a href="downloads.html">Downloads de Catálogos</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a href="qualidade.html" class="nav-link dropdown-toggle">Qualidade <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="qualidade.html#certificacoes">Certificações</a></li>
+              <li><a href="qualidade.html#transparencia">Responsabilidade E Transparência</a></li>
+              <li><a href="qualidade.html#logistica">Logística</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item"><a href="representantes.html" class="nav-link">Representantes</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="trabalhe-conosco.html" class="nav-link">Trabalhe Conosco</a></li>
+          
+          <li class="nav-item dropdown">
+            <a href="contato.html" class="nav-link dropdown-toggle">Contato <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="contato.html#localizacao">Localização</a></li>
+              <li><a href="contato.html#fale-conosco">Fale Conosco</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <div class="badge-new">Nossa Empresa</div>
+      <h1>Institucional</h1>
+      <p class="section-desc">Entenda nosso compromisso com a qualidade, conformidade e transparência industrial.</p>
+    </div>
+  </section>
+
+  <!-- Main Layout -->
+  <main class="container">
+    <div class="institucional-layout">
+      <!-- Sidebar Menu de Âncoras -->
+      <aside class="sidebar-menu">
+        <h3>Navegação</h3>
+        <ul class="sidebar-list">
+          <li><a href="#quem-somos" class="sidebar-link active">Quem Somos</a></li>
+          <li><a href="#estrutura" class="sidebar-link">Estrutura Fabril</a></li>
+          <li><a href="#respeito" class="sidebar-link">Compromisso com o Cliente</a></li>
+          <li><a href="#lgpd" class="sidebar-link">LGPD</a></li>
+        </ul>
+      </aside>
+
+      <!-- Conteúdo Principal -->
+      <div class="content-area">
+        
+        <!-- Quem Somos -->
+        <section id="quem-somos" class="inst-section">
+          <h2>Quem Somos</h2>
+          <p class="inst-text">
+            A <strong>MF Sistemas Automotivos (MF Freios)</strong> é uma empresa genuinamente nacional com sede em Monte Alto, no interior do estado de São Paulo. Ao longo dos nossos 13 anos de atuação, consolidamo-nos como um dos principais parceiros no mercado de reposição de autopeças pesadas, especializando-nos no projeto e fabricação de componentes e reparos de freio a ar de alta precisão.
+          </p>
+          <p class="inst-text">
+            Nosso foco contínuo está no desenvolvimento de soluções que garantem a segurança do transporte rodoviário nacional, atendendo com rigor a ônibus, caminhões e carretas das principais marcas do mercado.
+          </p>
+
+          <div class="mvs-grid" style="margin-top: 30px;">
+            <div class="card mvs-card" style="padding: 20px;">
+              <div class="mvs-icon" style="width:50px; height:50px; font-size:28px;">🎯</div>
+              <h3 style="font-size:16px;">Missão</h3>
+              <p style="font-size:13px;">Atender o mercado de autopeças dentro da ética e respeito às expectativas de clientes, colaboradores e parceiros, visando a melhoria contínua e a qualidade com responsabilidade socioambiental.</p>
+            </div>
+            <div class="card mvs-card" style="padding: 20px;">
+              <div class="mvs-icon" style="width:50px; height:50px; font-size:28px;">👁️</div>
+              <h3 style="font-size:16px;">Visão</h3>
+              <p style="font-size:13px;">Ser referência nacional e internacional no fornecimento de reparos automotivos, garantindo solidez, inovação tecnológica constante e sustentabilidade financeira.</p>
+            </div>
+            <div class="card mvs-card" style="padding: 20px;">
+              <div class="mvs-icon" style="width:50px; height:50px; font-size:28px;">🤝</div>
+              <h3 style="font-size:16px;">Valores</h3>
+              <p style="font-size:13px;">Ética profissional, transparência total nas relações, excelência operacional, segurança de aplicação, valorização humana e sustentabilidade.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Estrutura Fabril -->
+        <section id="estrutura" class="inst-section">
+          <h2>Estrutura Fabril</h2>
+          <p class="inst-text">
+            Nossa planta industrial em Monte Alto-SP conta com instalações modernas e maquinários projetados para a manufatura de peças de alta precisão técnica. A verticalização inteligente dos nossos processos fabris permite monitorar desde a matéria-prima até a expedição final do produto.
+          </p>
+          
+          <div class="factory-grid">
+            <div class="factory-card">
+              <div class="factory-icon">⚙️</div>
+              <h3>Usinagem CNC</h3>
+              <p>Maquinário de controle numérico computadorizado que garante tolerâncias milimétricas em metais ferrosos e não-ferrosos.</p>
+            </div>
+            <div class="factory-card">
+              <div class="factory-icon">🏭</div>
+              <h3>Injeção & Moldagem</h3>
+              <p>Injetoras de precisão para polímeros de engenharia e elastômeros que suportam pressões extremas de trabalho.</p>
+            </div>
+            <div class="factory-card">
+              <div class="factory-icon">🔬</div>
+              <h3>Laboratório & Metrologia</h3>
+              <p>Equipamentos calibrados para análise de rugosidade, dureza e testes dimensionais em lotes produtivos amostrais.</p>
+            </div>
+            <div class="factory-card">
+              <div class="factory-icon">💨</div>
+              <h3>Testes Pneumáticos</h3>
+              <p>Todas as válvulas e reparos de vedação montados passam por testes de estanqueidade em bancadas automáticas a ar pressurizado.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compromisso com o Cliente -->
+        <section id="respeito" class="inst-section">
+          <h2>Compromisso com o Cliente</h2>
+          <p class="inst-text">
+            Na MF Freios, o cliente está no centro das nossas atenções. Entendemos que veículos pesados parados geram custos expressivos aos frotistas e transportadoras. Por isso, estruturamos uma política comercial ágil apoiada em suporte técnico humanizado e eficiente.
+          </p>
+          <p class="inst-text">
+            Oferecemos treinamentos especiais para aplicadores e balconistas de distribuidores parceiros, além de disponibilizarmos suporte imediato via WhatsApp para tirar dúvidas técnicas sobre a aplicação dos nossos reparos de compressores e válvulas pneumáticas.
+          </p>
+        </section>
+
+        <!-- LGPD -->
+        <section id="lgpd" class="inst-section">
+          <h2>LGPD (Lei Geral de Proteção de Dados)</h2>
+          <p class="inst-text">
+            Em conformidade com a Lei nº 13.709/2018 (LGPD), a MF Freios assume o compromisso de tratar todas as informações pessoais de clientes, colaboradores, parceiros e representantes com máxima privacidade, segurança e transparência.
+          </p>
+          <p class="inst-text">
+            Nossos servidores utilizam protocolos de criptografia e proteção de acesso para garantir que formulários preenchidos em nosso site ou dados de contato corporativo sejam utilizados estritamente para as finalidades autorizadas. Caso necessite gerenciar seus dados ou exercer seus direitos de titular, entre em contato direto com o nosso encarregado de privacidade pelo e-mail: <a href="mailto:vendas.mffreios@gmail.com" class="text-link">vendas.mffreios@gmail.com</a>.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Contact & Footer Section -->
+  <footer id="contato">
+    <div class="container footer-grid">
+      <!-- Coluna 1: Info & Copyright -->
+      <div class="footer-info">
+        <div class="logo-area" style="margin-bottom: 16px;">
+          <img src="images/logo.png" alt="MF Freios" class="logo-img" style="filter: brightness(0) invert(1);">
+        </div>
+        <p class="footer-about">
+          Especialista em componentes e reparos pneumáticos de freios automotivos da linha pesada. Qualidade, precisão e confiabilidade em cada peça nacional.
+        </p>
+        <p class="footer-copyright">
+          &copy; 2026 MF Freios. Todos os direitos reservados.
+        </p>
+      </div>
+
+      <!-- Coluna 2: Navegação Institucional -->
+      <div class="footer-links-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
+          <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
+          <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+          <li><a href="representantes.html">Representantes</a></li>
+          <li><a href="blog.html">Blog & Informativos</a></li>
+          <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Qualidade & Compliance -->
+      <div class="footer-links-col">
+        <h4>Compliance & Qualidade</h4>
+        <ul>
+          <li><a href="qualidade.html#certificacoes">Nossa Qualidade</a></li>
+          <li><a href="qualidade.html#transparencia">Responsabilidade Social</a></li>
+          <li><a href="qualidade.html#logistica">Logística Integrada</a></li>
+          <li><a href="institucional.html#lgpd">Canal LGPD</a></li>
+          <li><a href="downloads.html">Downloads de Catálogos</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 4: Contatos & Localização -->
+      <div class="footer-contacts">
+        <h4>Fale Conosco</h4>
+        <ul class="contacts-list">
+          <li>
+            <span class="contact-icon">📞</span>
+            <div>
+              <strong>Telefones:</strong><br>
+              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> / 
+              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">🟢</span>
+            <div>
+              <strong>WhatsApp Vendas:</strong><br>
+              <a href="https://wa.me/5516997310205" target="_blank" class="contact-link">(16) 99731-0205</a> / 
+              <a href="https://wa.me/5516996461443" target="_blank" class="contact-link">(16) 99646-1443</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">✉</span>
+            <div>
+              <strong>E-mail:</strong><br>
+              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Endereço:</strong><br>
+              <span class="contact-link" style="font-size: 13px;">Av. Dr. José de Paula Eduardo, nº 180 - Distrito Industrial, Monte Alto - SP, CEP: 15910-458</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  
+  <script>
+    // Lógica específica para o menu lateral de âncoras da página institucional e tratamento do formulário
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('.inst-section');
+      const navLinks = document.querySelectorAll('.sidebar-link');
+      
+      // Observador de Interseção para destacar o link ativo do menu lateral
+      const observerOptions = {
+        root: null,
+        rootMargin: '-10% 0px -70% 0px',
+        threshold: 0
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, observerOptions);
+      
+      sections.forEach(sec => observer.observe(sec));
+      
+      // Clique suave e ajuste manual do estado ativo
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            window.scrollTo({
+              top: targetSection.offsetTop - 85,
+              behavior: 'smooth'
+            });
+            
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+          }
+        });
+      });
+      
+      // Tratamento de envio do Formulário de Ética com pop-up animado simulado
+      const ethicsForm = document.getElementById('ethics-report-form');
+      if (ethicsForm) {
+        ethicsForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          // Animação de envio
+          const btn = ethicsForm.querySelector('button[type="submit"]');
+          btn.innerText = 'Enviando relato seguro...';
+          btn.disabled = true;
+          
+          setTimeout(() => {
+            ethicsForm.innerHTML = `
+              <div class="card" style="text-align: center; border-color: var(--success); background: var(--success-glow); padding: 40px 20px;">
+                <div style="font-size: 48px; margin-bottom: 16px;">🛡️</div>
+                <h3 style="color: var(--success); margin-bottom: 12px; font-size:22px;">Relato Enviado com Sucesso!</h3>
+                <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; max-width: 500px; margin: 0 auto 24px auto;">
+                  Agradecemos seu compromisso com a integridade. O seu relato foi recebido de forma segura e confidencial pelo comitê interno. Caso tenha fornecido contato, manteremos você informado. Se enviou de forma anônima, as averiguações serão iniciadas imediatamente.
+                </p>
+                <button onclick="window.location.reload();" class="btn btn-primary btn-sm">Enviar Novo Relato</button>
+              </div>
+            `;
+          }, 1500);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
