@@ -1083,7 +1083,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="article-content">
           <div class="article-meta">
-            <span>📅 ${post.data}</span>
+            <span>📅 ${formatarDataBR(post.data)}</span>
             <span>🏷️ ${post.categoria}</span>
             <span>👤 ${post.autor || 'MF Freios'}</span>
           </div>
@@ -1131,7 +1131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(modal);
     }
 
-    document.getElementById('blog-modal-cat').textContent = `${post.categoria} • ${post.data}`;
+    document.getElementById('blog-modal-cat').textContent = `${post.categoria} • ${formatarDataBR(post.data)}`;
     document.getElementById('blog-modal-title').textContent = post.titulo;
     document.getElementById('blog-modal-body').textContent = post.conteudo;
 
@@ -1193,6 +1193,12 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('Relato confidencial enviado com sucesso!', 'success');
       });
     }
+  }
+
+  // Converte 2026-07-29 em 29/07/2026 (datas que já vierem em outro formato ficam como estão)
+  function formatarDataBR(d) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || '');
   }
 
   /**
