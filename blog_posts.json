@@ -1,0 +1,62 @@
+[
+  {
+    "id": 4,
+    "slug": "cuidados-com-o-servo-de-embreagem-pneumático-em-caminhões-de-carga",
+    "titulo": "Cuidados com o Servo de Embreagem Pneumático em Caminhões de Carga",
+    "categoria": "Manutenção",
+    "data": "2026-07-29",
+    "autor": "Engenharia & Qualidade MF",
+    "resumo": "Como diagnosticar vazamentos e garantir o acionamento macio do pedal de embreagem sem desgastar o atuador.",
+    "conteudo": "O servo de embreagem reduz o esforço físico do motorista ao trocar marchas. Quando há infiltração de umidade ou óleo, as vedações em poliuretano do atuador podem deformar, causando rigidez no pedal. A substituição preventiva das guarnições com o reparo MF-4167 restaura a suavidade e a precisão da transmissão.",
+    "tags": [
+      "Servo Embreagem",
+      "Manutenção",
+      "Transmissão"
+    ]
+  },
+  {
+    "id": 1,
+    "slug": "manutencao-preventiva-compressores-ar",
+    "titulo": "Manutenção Preventiva de Compressores de Ar em Veículos Pesados",
+    "categoria": "Manutenção",
+    "data": "2026-07-28",
+    "autor": "Engenharia MF Freios",
+    "resumo": "Saiba como evitar o acúmulo de óleo e borra no sistema pneumático com a substituição regular das juntas de cabeçote e reparos de pistão.",
+    "conteudo": "O compressor de ar é o coração do sistema pneumático de frenagem de caminhões e ônibus. O funcionamento contínuo sob altas temperaturas degrada os anéis e juntas de vedação, resultando na passagem desnecessária de óleo lubrificante para o circuito de ar. A presença de óleo contamina as membranas de borracha das válvulas de freio, reduzindo significativamente a vida útil de todo o conjunto. A manutenção preventiva com a troca periódica do kit de reparo do compressor garante que a pressão nominal de até 10 bar seja atingida com rápida resposta e ar limpo.",
+    "tags": [
+      "Compressores",
+      "Manutenção",
+      "Linha Pesada"
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "importancia-valvula-apu-secador-ar",
+    "titulo": "A Importância da Válvula APU e do Secador de Ar no Freio de Serviço",
+    "categoria": "Sistemas",
+    "data": "2026-07-21",
+    "autor": "Suporte Técnico MF",
+    "resumo": "Entenda o papel do elemento secador e da válvula protetora na prevenção de água e congelamento nos reservatórios de ar.",
+    "conteudo": "A umidade natural do ar comprimido é uma das maiores inimigas das válvulas pneumáticas. Quando o ar se resfria nos reservatórios, a água condensada pode causar oxidação interna nos corpos de alumínio e ferro fundido das válvulas. A válvula APU (Air Processing Unit), aliada ao cartucho secador de ar de sílica, elimina até 95% da umidade antes que ela atinja os reservatórios. Manter a purga da APU regulada e utilizar reparos com vedações calibradas é fundamental para assegurar a frenagem eficiente em viagens de longa distância.",
+    "tags": [
+      "Válvula APU",
+      "Secador",
+      "Segurança"
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "normas-contran-inspecao-sistema-freios",
+    "titulo": "Normas do CONTRAN para Inspeção de Freios em Caminhões e Reboques",
+    "categoria": "Legislação",
+    "data": "2026-07-14",
+    "autor": "Compliance & Qualidade",
+    "resumo": "Visão geral dos requisitos técnicos de eficiência de frenagem e tempo de resposta estipulados para a frota pesada.",
+    "conteudo": "A legislação brasileira obriga que todos os veículos pesados de carga (caminhões, cavalos mecânicos e carretas) mantenham um tempo de resposta de frenagem inferior a 0.6 segundos entre o acionamento do pedal e a atuação nas rodas. Componentes como a válvula relé, válvula distribuidora da carreta e servo de embreagem precisam de vedações com tolerâncias milimétricas. Na MF Freios, todos os componentes e jogos de reparo passam por ensaios de estanqueidade em bancada de alta pressão antes do envio aos distribuidores.",
+    "tags": [
+      "CONTRAN",
+      "Legislação",
+      "Segurança Veicular"
+    ]
+  }
+]

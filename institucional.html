@@ -28,17 +28,8 @@
   
   <style>
     /* Estilos específicos para a página Institucional */
-    .page-banner {
-      padding: 60px 0;
-      background: linear-gradient(135deg, rgba(21, 85, 165, 0.05) 0%, rgba(0, 132, 255, 0.02) 100%);
-      border-bottom: 1px solid var(--border-color);
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .page-banner h1 {
-      font-size: 40px;
-      margin-bottom: 12px;
-    }
+    
+    
     
     /* Menu Lateral de Âncoras */
     .institucional-layout {
@@ -251,16 +242,22 @@
   <div class="bg-blur bg-blur-1"></div>
   <div class="bg-blur bg-blur-2"></div>
 
-  <!-- Utility Bar (Cabeçalho Superior) -->
+    <!-- Utility Bar (Cabeçalho Superior) -->
   <div class="utility-bar">
     <div class="container utility-container">
       <div class="utility-left">
-        <span class="utility-item"><span class="icon">📍</span> Av. Dr. José de Paula Eduardo, 180 - Monte Alto - SP</span>
+        <span class="utility-item"><span class="icon">📍</span> Monte Alto - SP | Indústria Brasileira</span>
         <span class="utility-separator">|</span>
-        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
+        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222</span>
       </div>
       <div class="utility-right">
-        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Comercial</a></span>
+        <span class="utility-item">
+          <button class="theme-toggle-btn" aria-label="Alternar Tema" title="Alternar Modo Claro / Escuro">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Vendas</a></span>
         <span class="utility-separator">|</span>
         <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
       </div>
@@ -283,7 +280,7 @@
         <span class="hamburger-bar"></span>
       </button>
       
-      <!-- Menu de Navegação -->
+            <!-- Menu de Navegação -->
       <nav class="nav-menu">
         <ul class="nav-list">
           <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
@@ -297,11 +294,13 @@
               <li><a href="institucional.html#lgpd">LGPD</a></li>
             </ul>
           </li>
+
+          <li class="nav-item"><a href="lancamentos.html" class="nav-link">Lançamentos</a></li>
           
           <li class="nav-item dropdown">
             <a href="produtos.html" class="nav-link dropdown-toggle">Produtos <span class="arrow">▼</span></a>
             <ul class="dropdown-menu">
-              <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+              <li><a href="produtos.html">Busca de Peças</a></li>
               <li><a href="downloads.html">Downloads de Catálogos</a></li>
             </ul>
           </li>
@@ -312,6 +311,7 @@
               <li><a href="qualidade.html#certificacoes">Certificações</a></li>
               <li><a href="qualidade.html#transparencia">Responsabilidade E Transparência</a></li>
               <li><a href="qualidade.html#logistica">Logística</a></li>
+              <li><a href="qualidade.html#faq">Perguntas Frequentes</a></li>
             </ul>
           </li>
           
@@ -444,81 +444,44 @@
   </main>
 
   <!-- Contact & Footer Section -->
-  <footer id="contato">
+    <!-- Footer (Rodapé Oficial) -->
+  <footer class="main-footer">
     <div class="container footer-grid">
-      <!-- Coluna 1: Info & Copyright -->
-      <div class="footer-info">
-        <div class="logo-area" style="margin-bottom: 16px;">
-          <img src="images/logo.png" alt="MF Freios" class="logo-img" style="filter: brightness(0) invert(1);">
-        </div>
-        <p class="footer-about">
-          Especialista em componentes e reparos pneumáticos de freios automotivos da linha pesada. Qualidade, precisão e confiabilidade em cada peça nacional.
-        </p>
-        <p class="footer-copyright">
-          &copy; 2026 MF Freios. Todos os direitos reservados.
-        </p>
+      <div class="footer-col company-col">
+        <img src="images/logo_horizontal.png" alt="MF Freios" class="footer-logo">
+        <p class="company-desc">Fábrica de componentes e jogos de reparo pneumáticos para sistemas de freio a ar da linha pesada.</p>
+        <p class="copyright">© 2026 MF Freios Automotivos. Todos os direitos reservados.</p>
       </div>
 
-      <!-- Coluna 2: Navegação Institucional -->
-      <div class="footer-links-col">
-        <h4>Navegação</h4>
-        <ul>
+      <div class="footer-col">
+        <h4 class="footer-title">Navegação</h4>
+        <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
-          <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
-          <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
-          <li><a href="representantes.html">Representantes</a></li>
-          <li><a href="blog.html">Blog & Informativos</a></li>
+          <li><a href="institucional.html">Institucional</a></li>
+          <li><a href="lancamentos.html">Lançamentos</a></li>
+          <li><a href="produtos.html">Produtos & Catálogos</a></li>
+          <li><a href="qualidade.html">Qualidade</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Institucional & Suporte</h4>
+        <ul class="footer-links">
+          <li><a href="representantes.html">Representantes Comerciais</a></li>
+          <li><a href="blog.html">Blog Técnico</a></li>
           <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
-        </ul>
-      </div>
-
-      <!-- Coluna 3: Qualidade & Compliance -->
-      <div class="footer-links-col">
-        <h4>Compliance & Qualidade</h4>
-        <ul>
-          <li><a href="qualidade.html#certificacoes">Nossa Qualidade</a></li>
-          <li><a href="qualidade.html#transparencia">Responsabilidade Social</a></li>
-          <li><a href="qualidade.html#logistica">Logística Integrada</a></li>
-          <li><a href="institucional.html#lgpd">Canal LGPD</a></li>
           <li><a href="downloads.html">Downloads de Catálogos</a></li>
+          <li><a href="contato.html">Fale Conosco</a></li>
         </ul>
       </div>
 
-      <!-- Coluna 4: Contatos & Localização -->
-      <div class="footer-contacts">
-        <h4>Fale Conosco</h4>
-        <ul class="contacts-list">
-          <li>
-            <span class="contact-icon">📞</span>
-            <div>
-              <strong>Telefones:</strong><br>
-              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> / 
-              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">🟢</span>
-            <div>
-              <strong>WhatsApp Vendas:</strong><br>
-              <a href="https://wa.me/5516997310205" target="_blank" rel="noopener" class="contact-link">(16) 99731-0205</a> / 
-              <a href="https://wa.me/5516996461443" target="_blank" rel="noopener" class="contact-link">(16) 99646-1443</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">✉</span>
-            <div>
-              <strong>E-mail:</strong><br>
-              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">📍</span>
-            <div>
-              <strong>Endereço:</strong><br>
-              <span class="contact-link" style="font-size: 13px;">Av. Dr. José de Paula Eduardo, nº 180 - Distrito Industrial, Monte Alto - SP, CEP: 15910-458</span>
-            </div>
-          </li>
+      <div class="footer-col">
+        <h4 class="footer-title">Contato Comercial</h4>
+        <ul class="footer-links">
+          <li>📍 Monte Alto - SP - Brasil</li>
+          <li>📞 (16) 3243-3222</li>
+          <li>🟢 WhatsApp: (16) 99731-0205</li>
+          <li>✉ vendas.mffreios@gmail.com</li>
         </ul>
       </div>
     </div>
@@ -526,81 +489,5 @@
 
   <!-- Scripts -->
   <script src="script.js"></script>
-  
-  <script>
-    // Lógica específica para o menu lateral de âncoras da página institucional e tratamento do formulário
-    document.addEventListener('DOMContentLoaded', () => {
-      const sections = document.querySelectorAll('.inst-section');
-      const navLinks = document.querySelectorAll('.sidebar-link');
-      
-      // Observador de Interseção para destacar o link ativo do menu lateral
-      const observerOptions = {
-        root: null,
-        rootMargin: '-10% 0px -70% 0px',
-        threshold: 0
-      };
-      
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach(link => {
-              if (link.getAttribute('href') === `#${id}`) {
-                link.classList.add('active');
-              } else {
-                link.classList.remove('active');
-              }
-            });
-          }
-        });
-      }, observerOptions);
-      
-      sections.forEach(sec => observer.observe(sec));
-      
-      // Clique suave e ajuste manual do estado ativo
-      navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const targetId = link.getAttribute('href');
-          const targetSection = document.querySelector(targetId);
-          if (targetSection) {
-            window.scrollTo({
-              top: targetSection.offsetTop - 85,
-              behavior: 'smooth'
-            });
-            
-            navLinks.forEach(l => l.classList.remove('active'));
-            link.classList.add('active');
-          }
-        });
-      });
-      
-      // Tratamento de envio do Formulário de Ética com pop-up animado simulado
-      const ethicsForm = document.getElementById('ethics-report-form');
-      if (ethicsForm) {
-        ethicsForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          
-          // Animação de envio
-          const btn = ethicsForm.querySelector('button[type="submit"]');
-          btn.innerText = 'Enviando relato seguro...';
-          btn.disabled = true;
-          
-          setTimeout(() => {
-            ethicsForm.innerHTML = `
-              <div class="card" style="text-align: center; border-color: var(--success); background: var(--success-glow); padding: 40px 20px;">
-                <div style="font-size: 48px; margin-bottom: 16px;">🛡️</div>
-                <h3 style="color: var(--success); margin-bottom: 12px; font-size:22px;">Relato Enviado com Sucesso!</h3>
-                <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; max-width: 500px; margin: 0 auto 24px auto;">
-                  Agradecemos seu compromisso com a integridade. O seu relato foi recebido de forma segura e confidencial pelo comitê interno. Caso tenha fornecido contato, manteremos você informado. Se enviou de forma anônima, as averiguações serão iniciadas imediatamente.
-                </p>
-                <button onclick="window.location.reload();" class="btn btn-primary btn-sm">Enviar Novo Relato</button>
-              </div>
-            `;
-          }, 1500);
-        });
-      }
-    });
-  </script>
 </body>
 </html>

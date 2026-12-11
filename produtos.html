@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Produtos e Catálogos | MF Freios</title>
+  <title>Catálogo de Produtos | MF Freios</title>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="MF Freios">
-  <meta property="og:title" content="Produtos e Catálogos | MF Freios">
-  <meta property="og:description" content="Acesse nossos lançamentos em autopeças, baixe o catálogo completo em PDF ou instale nosso aplicativo digital para Windows, Android e iPhone.">
+  <meta property="og:title" content="Catálogo de Produtos | MF Freios">
+  <meta property="og:description" content="Catálogo completo de componentes de freio a ar para linha pesada MF Freios. Consulte códigos, conversões originais Bendix, Knorr, WABCO e aplicações.">
   <meta property="og:image" content="https://rldonadon.github.io/catalogo-mf/logo.png">
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Acesse nossos lançamentos em autopeças, baixe o catálogo completo em PDF ou instale nosso aplicativo digital para Windows, Android e iPhone.">
-  <meta name="keywords" content="MF Freios, Catálogo Digital, Baixar Catálogo PDF, Lançamentos Autopeças, Reparo de Freio, Válvula APU">
+  <meta name="description" content="Catálogo completo de componentes de freio a ar para linha pesada MF Freios. Consulte códigos, conversões originais Bendix, Knorr, WABCO e aplicações.">
+  <meta name="keywords" content="MF Freios, Produtos MF, Catálogo Técnico, Válvula Pedal, Reparo Compressor, Servo Embreagem, Conversão Bendix, WABCO, Knorr">
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/logo.png">
@@ -27,208 +27,149 @@
   <link rel="stylesheet" href="style.css">
   
   <style>
-    /* Estilos específicos para a página de Produtos */
-    .page-banner {
-      padding: 60px 0;
-      background: linear-gradient(135deg, rgba(21, 85, 165, 0.05) 0%, rgba(0, 132, 255, 0.02) 100%);
-      border-bottom: 1px solid var(--border-color);
+    /* Estilos de Alto Impacto para Produtos (Estilo TTT Caliper & Quinelato) */
+    .page-banner-tech {
+      padding: 60px 0 50px 0;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(21, 85, 165, 0.88) 100%), url('images/banner1.png') center/cover;
+      color: white;
       text-align: center;
       margin-bottom: 40px;
-    }
-    .page-banner h1 {
-      font-size: 40px;
-      margin-bottom: 12px;
-    }
-    
-    .products-layout {
-      margin-bottom: 80px;
-    }
-    
-    /* Barra de Busca de Lançamentos */
-    .search-bar-container {
-      max-width: 500px;
-      margin: 0 auto 40px auto;
       position: relative;
     }
-    
-    .search-input {
-      width: 100%;
-      padding: 16px 24px 16px 50px;
-      border: 1px solid var(--border-color);
-      border-radius: 50px;
-      font-family: var(--font-main);
-      font-size: 15px;
-      color: var(--text-primary);
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
-      transition: var(--transition-fast);
-      background: white;
+
+    .page-banner-tech h1 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      color: #ffffff;
     }
-    
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 4px 24px rgba(21, 85, 165, 0.1);
+
+    .page-banner-tech p {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.6;
     }
-    
-    .search-icon {
-      position: absolute;
-      left: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 18px;
-      color: var(--text-muted);
-    }
-    
-    /* Filtros de Categoria */
-    .category-filters {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: -25px auto 40px auto;
-      max-width: 600px;
-    }
-    
-    .filter-btn {
-      background: white;
-      border: 1px solid var(--border-color);
-      padding: 8px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 30px;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: var(--transition-fast);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02);
-    }
-    
-    .filter-btn:hover {
-      border-color: var(--primary-glow);
-      color: var(--primary);
-    }
-    
-    .filter-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: white;
-      box-shadow: 0 4px 15px rgba(21, 85, 165, 0.2);
-    }
-    
-    /* Layout dos Cards de Produtos */
-    .products-list-grid {
+
+    /* Grid de Categorias Visuais (Estilo Atakul Categories) */
+    .cat-visual-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
     }
-    
-    .prod-card {
+
+    .cat-card-item {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--border-radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: var(--transition-normal);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
     }
-    
-    .prod-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(21, 85, 165, 0.06);
+
+    .cat-card-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(21, 85, 165, 0.12);
     }
-    
-    .prod-img-container {
-      width: 100%;
-      height: 180px;
-      overflow: hidden;
-      border-radius: 6px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border-color);
-      background: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    .cat-card-item.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 8px 25px rgba(21, 85, 165, 0.25);
     }
-    
-    .prod-card-img {
-      max-width: 90%;
-      max-height: 90%;
-      object-fit: contain;
-      transition: transform 0.3s ease;
+
+    .cat-icon-large {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: block;
     }
-    
-    .prod-card:hover .prod-card-img {
-      transform: scale(1.05);
-    }
-    
-    .prod-tag {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: rgba(21, 85, 165, 0.08);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 50px;
-      text-transform: uppercase;
-    }
-    
-    .prod-code {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-    
-    .prod-title {
-      font-size: 18px;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-    }
-    
-    .prod-desc {
+
+    .cat-title-text {
       font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.6;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .cat-card-item.active .cat-title-text {
+      color: white;
+    }
+
+    /* Painel de Busca Direta (Estilo Quinelato) */
+    .tech-search-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      padding: 28px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tech-search-bar {
+      position: relative;
       margin-bottom: 20px;
-      flex-grow: 1;
     }
-    
-    .prod-application {
-      font-size: 12px;
-      background: rgba(15, 23, 42, 0.03);
-      padding: 8px 12px;
-      border-radius: 6px;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-    
-    .prod-application strong {
+
+    .tech-search-input {
+      width: 100%;
+      padding: 18px 24px 18px 54px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-family: var(--font-main);
+      font-size: 15.5px;
       color: var(--text-primary);
+      background: var(--bg-card);
+      transition: var(--transition-fast);
     }
-    
-    /* Central de Aplicativos */
-    .apps-section {
-      padding: 80px 0;
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
+
+    .tech-search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 4px 20px rgba(21, 85, 165, 0.12);
     }
-    
-    /* Responsividade */
-    @media (max-width: 992px) {
-      .products-list-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+
+    .tech-filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 16px;
+      align-items: center;
     }
-    
-    @media (max-width: 600px) {
-      .products-list-grid {
-        grid-template-columns: 1fr;
-      }
+
+    .tech-select-box {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-main);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+
+    /* Card de Produto de Alto Impacto */
+    .products-list-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    @media (max-width: 1100px) {
+      .cat-visual-grid { grid-template-columns: repeat(3, 1fr); }
+      .products-list-grid { grid-template-columns: repeat(2, 1fr); }
+      .tech-filter-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .cat-visual-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-list-grid { grid-template-columns: 1fr; }
+      .tech-filter-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -242,12 +183,18 @@
   <div class="utility-bar">
     <div class="container utility-container">
       <div class="utility-left">
-        <span class="utility-item"><span class="icon">📍</span> Av. Dr. José de Paula Eduardo, 180 - Monte Alto - SP</span>
+        <span class="utility-item"><span class="icon">📍</span> Monte Alto - SP | Indústria Brasileira</span>
         <span class="utility-separator">|</span>
-        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
+        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222</span>
       </div>
       <div class="utility-right">
-        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Comercial</a></span>
+        <span class="utility-item">
+          <button class="theme-toggle-btn" aria-label="Alternar Tema" title="Alternar Modo Claro / Escuro">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Vendas</a></span>
         <span class="utility-separator">|</span>
         <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
       </div>
@@ -280,15 +227,17 @@
             <ul class="dropdown-menu">
               <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
               <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
-              <li><a href="institucional.html#respeito">Respeito Ao Cliente</a></li>
+              <li><a href="institucional.html#respeito">Compromisso com o Cliente</a></li>
               <li><a href="institucional.html#lgpd">LGPD</a></li>
             </ul>
           </li>
+
+          <li class="nav-item"><a href="lancamentos.html" class="nav-link">Lançamentos</a></li>
           
           <li class="nav-item dropdown active">
             <a href="produtos.html" class="nav-link dropdown-toggle">Produtos <span class="arrow">▼</span></a>
             <ul class="dropdown-menu">
-              <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+              <li><a href="produtos.html">Busca de Peças</a></li>
               <li><a href="downloads.html">Downloads de Catálogos</a></li>
             </ul>
           </li>
@@ -299,6 +248,7 @@
               <li><a href="qualidade.html#certificacoes">Certificações</a></li>
               <li><a href="qualidade.html#transparencia">Responsabilidade E Transparência</a></li>
               <li><a href="qualidade.html#logistica">Logística</a></li>
+              <li><a href="qualidade.html#faq">Perguntas Frequentes</a></li>
             </ul>
           </li>
           
@@ -318,427 +268,176 @@
     </div>
   </header>
 
-  <!-- Page Banner -->
-  <section class="page-banner">
+  <!-- Banner Principal -->
+  <section class="page-banner-tech">
     <div class="container">
-      <div class="badge-new">Nosso Portfólio</div>
-      <h1>Produtos & Catálogos</h1>
-      <p class="section-desc">Explore nossa linha de reposição e encontre os aplicativos digitais oficiais de consulta.</p>
+      <div class="badge-new" style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: #fff;">Catálogo de Autopeças</div>
+      <h1>Catálogo Técnico de Peças MF Freios</h1>
+      <p>Consulte a linha completa de componentes pneumáticos para freios a ar. Pesquise por código MF, conversão original de fabricantes ou aplicação do veículo.</p>
     </div>
   </section>
 
-  <!-- Seção 1: Lançamentos -->
-  <section id="lancamentos" class="container products-layout">
-    <div class="section-header">
-      <span class="section-tagline">Últimas Novidades</span>
-      <h2>Lançamentos de Destaque</h2>
-      <p class="section-desc">Componentes de alta durabilidade desenvolvidos sob especificações originais.</p>
-    </div>
-    
-    <!-- Busca Dinâmica de Produtos -->
-    <div class="search-bar-container">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="product-search" class="search-input" placeholder="Buscar por código, nome ou aplicação...">
-    </div>
-    
-    <!-- Filtros de Categorias -->
-    <div class="category-filters" id="category-filters">
-      <button class="filter-btn active" data-filter="todos">Todos</button>
-      <button class="filter-btn" data-filter="Válvulas">Válvulas</button>
-      <button class="filter-btn" data-filter="Compressores">Compressores</button>
-      <button class="filter-btn" data-filter="Carretas">Carretas</button>
-      <button class="filter-btn" data-filter="Vedações">Vedações</button>
-    </div>
-    
-    <div class="products-list-grid" id="products-list">
-      <!-- Produto 1: MF-2015 -->
-      <div class="prod-card" data-search="mf-2015 exaustao reta valvula pedal bendix knorr volkswagen">
-        <span class="prod-tag">Válvulas</span>
-        <div class="prod-img-container">
-          <img loading="lazy" src="images/produtos/mf-2015.jpg" alt="Exaustão Reta Válvula Pedal" class="prod-card-img">
-        </div>
-        <div class="prod-code">Cód. MF-2015</div>
-        <h3 class="prod-title">Exaustão Reta Válvula Pedal</h3>
-        <p class="prod-desc">Componente de escape fundido de precisão para a linha de acionamento do freio de pedal de serviço.</p>
-        <div class="prod-application">
-          <strong>Aplicação:</strong> MB L1218R, L1620, LS1634 / VW Constellation 17.250, 24.250, etc.
-        </div>
-        <a href="#aplicativo" class="btn btn-sm btn-primary btn-block" style="margin-top: auto;">Consultar no App</a>
-      </div>
+  <!-- Seção Principal de Produtos -->
+  <main class="container" style="margin-bottom: 80px;">
 
-      <!-- Produto 2: MF-1500 -->
-      <div class="prod-card" data-search="mf-1500 jogo reparo compressor tuflo 500 700 bendix ford scania">
-        <span class="prod-tag">Compressores</span>
-        <div class="prod-img-container">
-          <img loading="lazy" src="images/produtos/mf-1500.jpg" alt="JG Reparo Compressor Tuflo 500/700" class="prod-card-img">
-        </div>
-        <div class="prod-code">Cód. MF-1500</div>
-        <h3 class="prod-title">Reparo Compressor Tuflo 500/700</h3>
-        <p class="prod-desc">Jogo de reparação completo para cabeçote do compressor, acompanhado de juntas térmicas de alta resistência.</p>
-        <div class="prod-application">
-          <strong>Aplicação:</strong> Ford F750 (Perkins), F22000 (MWM) / Scania L110, L111, L140, L141.
-        </div>
-        <a href="#aplicativo" class="btn btn-sm btn-primary btn-block" style="margin-top: auto;">Consultar no App</a>
+    <!-- Grid de Categorias Visuais (Estilo Atakul Categories) -->
+    <div class="cat-visual-grid">
+      <div class="cat-card-item active" data-segment="todos">
+        <span class="cat-icon-large">🌐</span>
+        <span class="cat-title-text">Todas as Peças</span>
       </div>
-
-      <!-- Produto 3: MF-4167 -->
-      <div class="prod-card" data-search="mf-4167 jogo reparo servo embreagem 10 bar wabco mercedes-benz">
-        <span class="prod-tag">Vedações</span>
-        <div class="prod-img-container">
-          <img loading="lazy" src="images/produtos/mf-4167.jpg" alt="JG Reparo Servo Embreagem - 10 Bar" class="prod-card-img">
-        </div>
-        <div class="prod-code">Cód. MF-4167</div>
-        <h3 class="prod-title">Reparo Servo Embreagem 10 Bar</h3>
-        <p class="prod-desc">Guarnições calibradas e anéis de poliuretano de alta resistência mecânica para o atuador de embreagem.</p>
-        <div class="prod-application">
-          <strong>Aplicação:</strong> Caminhões Mercedes-Benz Axor, Atego, Actros (Sistemas WABCO).
-        </div>
-        <a href="#aplicativo" class="btn btn-sm btn-primary btn-block" style="margin-top: auto;">Consultar no App</a>
+      <div class="cat-card-item" data-segment="scania">
+        <span class="cat-icon-large">🚛</span>
+        <span class="cat-title-text">Scania & Volvo</span>
       </div>
-
-      <!-- Produto 4: MF-2013 -->
-      <div class="prod-card" data-search="mf-2013 jogo reparo valvula pedal sede lisa knorr volvo fh nh">
-        <span class="prod-tag">Válvulas</span>
-        <div class="prod-img-container">
-          <img loading="lazy" src="images/produtos/mf-2013.jpg" alt="JG Reparo Válvula Pedal Sede Lisa" class="prod-card-img">
-        </div>
-        <div class="prod-code">Cód. MF-2013</div>
-        <h3 class="prod-title">Reparo Válvula Pedal Sede Lisa</h3>
-        <p class="prod-desc">Kit completo de vedações e guarnições para a válvula de pedal de sede lisa, assegurando perfeita resposta.</p>
-        <div class="prod-application">
-          <strong>Aplicação:</strong> Sistemas Knorr (Caminhões Volvo FH/NH).
-        </div>
-        <a href="#aplicativo" class="btn btn-sm btn-primary btn-block" style="margin-top: auto;">Consultar no App</a>
+      <div class="cat-card-item" data-segment="mercedes">
+        <span class="cat-icon-large">🚚</span>
+        <span class="cat-title-text">Mercedes-Benz</span>
       </div>
-
-      <!-- Produto 5: MF-5101 -->
-      <div class="prod-card" data-search="mf-5101 jogo reparo valvula de emergencia brex carretas todos modelos">
-        <span class="prod-tag">Carretas</span>
-        <div class="prod-img-container">
-          <img loading="lazy" src="images/produtos/mf-5101.jpg" alt="JG Reparo Válvula de Emergência" class="prod-card-img">
-        </div>
-        <div class="prod-code">Cód. MF-5101</div>
-        <h3 class="prod-title">Reparo Válvula de Emergência</h3>
-        <p class="prod-desc">Componentes de borracha vulcanizada e anéis de vedação para a manutenção da válvula de emergência de carretas.</p>
-        <div class="prod-application">
-          <strong>Aplicação:</strong> Todos os modelos de semi-reboques e carretas nacionais.
-        </div>
-        <a href="#aplicativo" class="btn btn-sm btn-primary btn-block" style="margin-top: auto;">Consultar no App</a>
+      <div class="cat-card-item" data-segment="vw">
+        <span class="cat-icon-large">🚌</span>
+        <span class="cat-title-text">VW & Ford</span>
       </div>
-
-      <!-- Produto 6: MF-2106 -->
-      <div class="prod-card" data-search="mf-2106 jogo reparo valvula protetora 4 quatro circuitos sem com retardo parafusos knorr volkswagen">
-        <span class="prod-tag">Vedações</span>
-        <div class="prod-img-container">
-          <img loading="lazy" src="images/produtos/mf-2106.jpg" alt="JG Reparo Válvula Protetora 4 Circuitos" class="prod-card-img">
-        </div>
-        <div class="prod-code">Cód. MF-2106</div>
-        <h3 class="prod-title">Reparo Válvula Prot. 4 Circuitos</h3>
-        <p class="prod-desc">Jogo de reparação com diafragmas e juntas calibradas para a válvula protetora de circuitos pneumáticos.</p>
-        <div class="prod-application">
-          <strong>Aplicação:</strong> Caminhões VW 6.90, 8.140, 11.160, 22.160 e Ônibus (Knorr I83156).
-        </div>
-        <a href="#aplicativo" class="btn btn-sm btn-primary btn-block" style="margin-top: auto;">Consultar no App</a>
+      <div class="cat-card-item" data-segment="knorr">
+        <span class="cat-icon-large">⚙️</span>
+        <span class="cat-title-text">Knorr & WABCO</span>
+      </div>
+      <div class="cat-card-item" data-segment="compressor">
+        <span class="cat-icon-large">📦</span>
+        <span class="cat-title-text">Compressores</span>
       </div>
     </div>
-  </section>
 
-  <!-- Seção 2: Catálogo em PDF -->
-  <section id="catalogo" class="platforms-section" style="border-top: 1px solid var(--border-color);">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tagline">Catálogo Tradicional</span>
-        <h2>Catálogo em PDF</h2>
-        <p class="section-desc">Prefere a versão impressa ou visualização estática off-line? Baixe o catálogo físico completo.</p>
+    <!-- Painel de Busca Direta (Estilo Quinelato & TTT Caliper) -->
+    <div class="tech-search-container">
+      <div class="tech-search-bar">
+        <span style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--text-muted);">🔍</span>
+        <input type="text" id="product-search-input" class="tech-search-input" placeholder="Digite o Código MF (ex: MF-2015), Código Original (Bendix, Knorr, Wabco) ou Aplicação...">
       </div>
 
-      <div class="card" style="max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: center; padding: 40px;">
-        <div style="text-align: center;">
-          <span style="font-size: 80px; display: block; filter: drop-shadow(0 8px 16px rgba(239, 68, 68, 0.2));">📄</span>
-          <span class="badge-new" style="margin-top: 16px; display: inline-block;">PDF Completo</span>
-        </div>
+      <div class="tech-filter-row">
         <div>
-          <h3 style="font-size: 24px; margin-bottom: 12px;">Catálogo Geral de Reparos 2026</h3>
-          <p style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
-            Acesso a todos os esquemas técnicos de reparos, desenhos explodidos com as tabelas de códigos originais correlacionados e fotos dimensionais detalhadas.
-          </p>
-          <a href="https://wa.me/5516997310205?text=Ol%C3%A1%2C%20gostaria%20de%20receber%20o%20cat%C3%A1logo%20em%20PDF%20da%20MF." class="btn btn-primary" target="_blank" rel="noopener">
-            💬 Pedir Catálogo PDF pelo WhatsApp
-          </a>
+          <label style="font-size: 12px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Montadora / Veículo</label>
+          <select id="filter-montadora" class="tech-select-box">
+            <option value="todos">Todas as Montadoras</option>
+            <option value="scania">Scania</option>
+            <option value="volvo">Volvo</option>
+            <option value="mercedes">Mercedes-Benz</option>
+            <option value="vw">Volkswagen / Constellation</option>
+            <option value="ford">Ford Cargo / F-Series</option>
+            <option value="iveco">Iveco</option>
+            <option value="agrale">Agrale</option>
+            <option value="carreta">Carretas & Reboques</option>
+          </select>
         </div>
+
+        <div>
+          <label style="font-size: 12px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Sistema / Fabricante</label>
+          <select id="filter-sistema" class="tech-select-box">
+            <option value="todos">Todos os Sistemas</option>
+            <option value="knorr">Knorr-Bremse</option>
+            <option value="wabco">WABCO</option>
+            <option value="bendix">Bendix</option>
+            <option value="haldex">Haldex</option>
+            <option value="vargas">Vargas</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size: 12px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Linha de Peça</label>
+          <select id="filter-linha" class="tech-select-box">
+            <option value="todos">Todas as Linhas</option>
+            <option value="pedal">Válvulas de Pedal</option>
+            <option value="manetim">Válvulas Manetim / Freio Mão</option>
+            <option value="compressor">Compressores & Reparos</option>
+            <option value="cuica">Cuícas / Spring Brake</option>
+            <option value="embreagem">Servo de Embreagem</option>
+            <option value="apu">Válvulas APU / Protetora</option>
+            <option value="vedacao">Kits de Vedação / Gaxetas</option>
+          </select>
+        </div>
+
+        <div style="align-self: flex-end;">
+          <button id="reset-search-btn" class="btn btn-outline" style="border-radius: var(--border-radius-sm); padding: 12px 20px; font-size: 13.5px;">🔄 Limpar Filtros</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; font-size: 13px; color: var(--text-muted); font-weight: 500;" id="products-count">
+        Carregando catálogo de peças...
       </div>
     </div>
-  </section>
 
-  <!-- Seção 3: Aplicativo e Guia (Downloads) -->
-  <section id="aplicativo" class="apps-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tagline">Solução Digital</span>
-        <h2>Central de Downloads do Aplicativo</h2>
-        <p class="section-desc">Instale o catálogo interativo completo no celular ou computador e faça consultas instantâneas off-line.</p>
-      </div>
-      
-      <div class="platforms-grid" style="margin-bottom: 60px;">
-        <!-- Windows -->
-        <div class="card platform-card">
-          <div class="platform-icon win-icon">💻</div>
-          <h3>Windows Desktop</h3>
-          <p class="platform-desc">Busca inteligente ultra rápida por códigos de equivalência originais e desenhos técnicos em tela ampla.</p>
-          <a href="./windows.html" class="btn btn-primary btn-block">Download para Windows (.exe)</a>
-        </div>
-        
-        <!-- Android -->
-        <div class="card platform-card">
-          <div class="platform-icon android-icon">🤖</div>
-          <h3>Android App</h3>
-          <p class="platform-desc">Perfeito para mecânicos e balconistas. Leve, rápido e com consulta direta de suporte por WhatsApp.</p>
-          <a href="https://play.google.com/store/apps/details?id=com.mfsistemas.catalogo" target="_blank" rel="noopener" class="btn btn-outline btn-block">Instalar na Play Store</a>
-        </div>
-        
-        <!-- iOS -->
-        <div class="card platform-card">
-          <div class="platform-icon ios-icon">🍏</div>
-          <h3>iPhone / Web (PWA)</h3>
-          <p class="platform-desc">Acesse do navegador sem ocupar memória. Crie um atalho na tela inicial e use como aplicativo normal.</p>
-          <a href="./ios.html" class="btn btn-accent btn-block">Ver Como Instalar</a>
-        </div>
-      </div>
-
-      <!-- Como Instalar -->
-      <div class="guide-tabs-container card">
-        <div class="tabs-header">
-          <button class="tab-btn active" data-tab="guide-windows">💻 Windows</button>
-          <button class="tab-btn" data-tab="guide-android">🤖 Android</button>
-          <button class="tab-btn" data-tab="guide-ios">🍏 iPhone (iOS)</button>
-        </div>
-        
-        <div class="tabs-content">
-          <!-- Windows -->
-          <div class="tab-pane active" id="guide-windows">
-            <h3>Instalação no Windows</h3>
-            <ol class="steps-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>
-                  <strong>Obtenha o instalador:</strong> Baixe o arquivo <code>Catalogo MF_X.X.X_x64-setup.exe</code> clicando na opção acima.
-                </div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>
-                  <strong>Execute o Setup:</strong> Dê dois cliques para iniciar a instalação.
-                </div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div>
-                  <strong>SmartScreen (Tela Azul):</strong> Se o Windows exibir um aviso, clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar assim mesmo"</strong>.
-                </div>
-              </li>
-            </ol>
-          </div>
-          
-          <!-- Android -->
-          <div class="tab-pane" id="guide-android">
-            <h3>Instalação no Android (Play Store)</h3>
-            <ol class="steps-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>
-                  <strong>Abra o Link:</strong> Clique no botão e seja direcionado para a Google Play Store oficial.
-                </div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>
-                  <strong>Instalar:</strong> Toque no botão verde "Instalar" e aguarde a adição automática no seu menu.
-                </div>
-              </li>
-            </ol>
-          </div>
-          
-          <!-- iOS -->
-          <div class="tab-pane" id="guide-ios">
-            <h3>Como adicionar no iPhone</h3>
-            <ol class="steps-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>
-                  <strong>Abra no Safari:</strong> Acesse <a href="https://rldonadon.github.io/catalogo-mf/" target="_blank" rel="noopener" class="text-link">rldonadon.github.io/catalogo-mf</a> exclusivamente pelo navegador **Safari** do iPhone.
-                </div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>
-                  <strong>Compartilhar:</strong> Toque no botão de compartilhamento (quadrado com seta para cima) na barra inferior.
-                </div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div>
-                  <strong>Adicionar à Tela de Início:</strong> Selecione esta opção na lista e confirme para criar o atalho no celular.
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
+    <!-- Mensagem de Lista Vazia -->
+    <div id="products-empty" style="display: none; text-align: center; padding: 50px 20px; border: 1px dashed var(--border-color); border-radius: var(--border-radius-lg); margin-bottom: 40px; background: var(--bg-card);">
+      <p style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">Nenhum produto encontrado para o termo pesquisado.</p>
+      <p style="font-size: 14px; color: var(--text-secondary);">Tente pesquisar por outro código de conversão ou limpe os filtros para visualizar todo o catálogo.</p>
     </div>
-  </section>
 
-  <!-- Contact & Footer Section -->
-  <footer id="contato">
+    <!-- Grid de Produtos Dinâmicos (Renderizados pelo catalogo.json) -->
+    <div class="products-list-grid" id="products-list">
+      <!-- Carregado via script.js -->
+    </div>
+
+    <!-- Paginação -->
+    <div id="arca-pagination" class="arca-pagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 50px; flex-wrap: wrap;"></div>
+  </main>
+
+  <!-- Footer -->
+    <!-- Footer (Rodapé Oficial) -->
+  <footer class="main-footer">
     <div class="container footer-grid">
-      <!-- Coluna 1: Info & Copyright -->
-      <div class="footer-info">
-        <div class="logo-area" style="margin-bottom: 16px;">
-          <img src="images/logo.png" alt="MF Freios" class="logo-img" style="filter: brightness(0) invert(1);">
-        </div>
-        <p class="footer-about">
-          Especialista em componentes e reparos pneumáticos de freios automotivos da linha pesada. Qualidade, precisão e confiabilidade em cada peça nacional.
-        </p>
-        <p class="footer-copyright">
-          &copy; 2026 MF Freios. Todos os direitos reservados.
-        </p>
+      <div class="footer-col company-col">
+        <img src="images/logo_horizontal.png" alt="MF Freios" class="footer-logo">
+        <p class="company-desc">Fábrica de componentes e jogos de reparo pneumáticos para sistemas de freio a ar da linha pesada.</p>
+        <p class="copyright">© 2026 MF Freios Automotivos. Todos os direitos reservados.</p>
       </div>
 
-      <!-- Coluna 2: Navegação Institucional -->
-      <div class="footer-links-col">
-        <h4>Navegação</h4>
-        <ul>
+      <div class="footer-col">
+        <h4 class="footer-title">Navegação</h4>
+        <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
-          <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
-          <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
-          <li><a href="representantes.html">Representantes</a></li>
-          <li><a href="blog.html">Blog & Informativos</a></li>
+          <li><a href="institucional.html">Institucional</a></li>
+          <li><a href="lancamentos.html">Lançamentos</a></li>
+          <li><a href="produtos.html">Produtos & Catálogos</a></li>
+          <li><a href="qualidade.html">Qualidade</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Institucional & Suporte</h4>
+        <ul class="footer-links">
+          <li><a href="representantes.html">Representantes Comerciais</a></li>
+          <li><a href="blog.html">Blog Técnico</a></li>
           <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
-        </ul>
-      </div>
-
-      <!-- Coluna 3: Qualidade & Compliance -->
-      <div class="footer-links-col">
-        <h4>Compliance & Qualidade</h4>
-        <ul>
-          <li><a href="qualidade.html#certificacoes">Nossa Qualidade</a></li>
-          <li><a href="qualidade.html#transparencia">Responsabilidade Social</a></li>
-          <li><a href="qualidade.html#logistica">Logística Integrada</a></li>
-          <li><a href="institucional.html#lgpd">Canal LGPD</a></li>
           <li><a href="downloads.html">Downloads de Catálogos</a></li>
+          <li><a href="contato.html">Fale Conosco</a></li>
         </ul>
       </div>
 
-      <!-- Coluna 4: Contatos & Localização -->
-      <div class="footer-contacts">
-        <h4>Fale Conosco</h4>
-        <ul class="contacts-list">
-          <li>
-            <span class="contact-icon">📞</span>
-            <div>
-              <strong>Telefones:</strong><br>
-              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> / 
-              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">🟢</span>
-            <div>
-              <strong>WhatsApp Vendas:</strong><br>
-              <a href="https://wa.me/5516997310205" target="_blank" rel="noopener" class="contact-link">(16) 99731-0205</a> / 
-              <a href="https://wa.me/5516996461443" target="_blank" rel="noopener" class="contact-link">(16) 99646-1443</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">✉</span>
-            <div>
-              <strong>E-mail:</strong><br>
-              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">📍</span>
-            <div>
-              <strong>Endereço:</strong><br>
-              <span class="contact-link" style="font-size: 13px;">Av. Dr. José de Paula Eduardo, nº 180 - Distrito Industrial, Monte Alto - SP, CEP: 15910-458</span>
-            </div>
-          </li>
+      <div class="footer-col">
+        <h4 class="footer-title">Contato Comercial</h4>
+        <ul class="footer-links">
+          <li>📍 Monte Alto - SP - Brasil</li>
+          <li>📞 (16) 3243-3222</li>
+          <li>🟢 WhatsApp: (16) 99731-0205</li>
+          <li>✉ vendas.mffreios@gmail.com</li>
         </ul>
       </div>
     </div>
   </footer>
 
+  <!-- Single Product Specification Modal Dialog -->
+  <div class="site-modal" id="product-spec-modal">
+    <div class="site-modal-overlay" id="product-modal-overlay"></div>
+    <div class="site-modal-container">
+      <button class="site-modal-close" id="product-modal-close">&times;</button>
+      <div class="product-modal-body" id="product-modal-content">
+        <!-- Preenchido via script.js -->
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="script.js"></script>
-  
-  <script>
-    // Lógica para busca e filtros interativos de lançamentos de produtos
-    document.addEventListener('DOMContentLoaded', () => {
-      const searchInput = document.getElementById('product-search');
-      const prodCards = document.querySelectorAll('.prod-card');
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const productsGrid = document.getElementById('products-list');
-      
-      let currentFilter = 'todos';
-      let searchQuery = '';
-      
-      function filterProducts() {
-        let visibleCount = 0;
-        
-        prodCards.forEach(card => {
-          const searchTerms = (card.getAttribute('data-search') || '').toLowerCase();
-          const cardTag = (card.querySelector('.prod-tag')?.innerText || '').trim();
-          
-          const matchesSearch = searchTerms.includes(searchQuery);
-          const matchesCategory = currentFilter === 'todos' || cardTag.toLowerCase() === currentFilter.toLowerCase();
-          
-          if (matchesSearch && matchesCategory) {
-            card.style.display = 'flex';
-            visibleCount++;
-          } else {
-            card.style.display = 'none';
-          }
-        });
-        
-        // Mensagem de Feedback
-        let noResults = document.getElementById('no-products-found');
-        if (visibleCount === 0) {
-          if (!noResults && productsGrid) {
-            noResults = document.createElement('div');
-            noResults.id = 'no-products-found';
-            noResults.style.textAlign = 'center';
-            noResults.style.padding = '40px 20px';
-            noResults.style.gridColumn = '1 / -1';
-            noResults.style.color = 'var(--text-secondary)';
-            noResults.innerHTML = `
-              <div style="font-size: 36px; margin-bottom: 12px;">🔍</div>
-              <h3 style="font-weight: 700; margin-bottom: 6px;">Nenhum produto encontrado</h3>
-              <p style="font-size: 14px; color: var(--text-muted);">Não encontramos produtos para a busca ou categoria selecionada.</p>
-            `;
-            productsGrid.appendChild(noResults);
-          }
-        } else {
-          if (noResults) noResults.remove();
-        }
-      }
-      
-      if (searchInput) {
-        searchInput.addEventListener('input', () => {
-          searchQuery = searchInput.value.toLowerCase().trim();
-          filterProducts();
-        });
-      }
-      
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentFilter = btn.getAttribute('data-filter');
-          filterProducts();
-        });
-      });
-    });
-  </script>
 </body>
 </html>

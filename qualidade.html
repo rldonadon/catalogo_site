@@ -28,17 +28,8 @@
   
   <style>
     /* Estilos específicos para a página de Qualidade */
-    .page-banner {
-      padding: 60px 0;
-      background: linear-gradient(135deg, rgba(21, 85, 165, 0.05) 0%, rgba(0, 132, 255, 0.02) 100%);
-      border-bottom: 1px solid var(--border-color);
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .page-banner h1 {
-      font-size: 40px;
-      margin-bottom: 12px;
-    }
+    
+    
     
     .qualidade-layout {
       margin-bottom: 80px;
@@ -163,16 +154,22 @@
   <div class="bg-blur bg-blur-1"></div>
   <div class="bg-blur bg-blur-2"></div>
 
-  <!-- Utility Bar (Cabeçalho Superior) -->
+    <!-- Utility Bar (Cabeçalho Superior) -->
   <div class="utility-bar">
     <div class="container utility-container">
       <div class="utility-left">
-        <span class="utility-item"><span class="icon">📍</span> Av. Dr. José de Paula Eduardo, 180 - Monte Alto - SP</span>
+        <span class="utility-item"><span class="icon">📍</span> Monte Alto - SP | Indústria Brasileira</span>
         <span class="utility-separator">|</span>
-        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
+        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222</span>
       </div>
       <div class="utility-right">
-        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Comercial</a></span>
+        <span class="utility-item">
+          <button class="theme-toggle-btn" aria-label="Alternar Tema" title="Alternar Modo Claro / Escuro">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Vendas</a></span>
         <span class="utility-separator">|</span>
         <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
       </div>
@@ -195,7 +192,7 @@
         <span class="hamburger-bar"></span>
       </button>
       
-      <!-- Menu de Navegação -->
+            <!-- Menu de Navegação -->
       <nav class="nav-menu">
         <ul class="nav-list">
           <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
@@ -205,15 +202,17 @@
             <ul class="dropdown-menu">
               <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
               <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
-              <li><a href="institucional.html#respeito">Respeito Ao Cliente</a></li>
+              <li><a href="institucional.html#respeito">Compromisso com o Cliente</a></li>
               <li><a href="institucional.html#lgpd">LGPD</a></li>
             </ul>
           </li>
+
+          <li class="nav-item"><a href="lancamentos.html" class="nav-link">Lançamentos</a></li>
           
           <li class="nav-item dropdown">
             <a href="produtos.html" class="nav-link dropdown-toggle">Produtos <span class="arrow">▼</span></a>
             <ul class="dropdown-menu">
-              <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+              <li><a href="produtos.html">Busca de Peças</a></li>
               <li><a href="downloads.html">Downloads de Catálogos</a></li>
             </ul>
           </li>
@@ -224,6 +223,7 @@
               <li><a href="qualidade.html#certificacoes">Certificações</a></li>
               <li><a href="qualidade.html#transparencia">Responsabilidade E Transparência</a></li>
               <li><a href="qualidade.html#logistica">Logística</a></li>
+              <li><a href="qualidade.html#faq">Perguntas Frequentes</a></li>
             </ul>
           </li>
           
@@ -329,84 +329,96 @@
         <p>Localizados no Distrito Industrial de Monte Alto-SP, usufruímos de malha rodoviária interligada com as principais rodovias do estado de São Paulo, facilitando o escoamento rápido.</p>
       </div>
     </div>
+  <!-- Seção 4: Perguntas Frequentes (FAQ) -->
+  <section id="faq" class="container q-section" style="margin-bottom: 80px; padding-top: 40px;">
+    <div class="section-header">
+      <span class="section-tagline">Dúvidas Frequentes</span>
+      <h2>Perguntas Frequentes & Garantia</h2>
+      <p class="section-desc">Confira as respostas das principais dúvidas de nossos clientes e parceiros.</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Como funciona a garantia dos produtos MF Freios?</span>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          Todos os produtos da MF Freios possuem garantia de fábrica contra defeitos de fabricação. Para acionar, entre em contato com nosso suporte técnico informando o número da nota fiscal e foto/vídeo do componente.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Como solicitar o catálogo físico impresso para minha empresa?</span>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          Empresas do ramo de distribuição, autocenter e retíficas podem solicitar o envio do catálogo de mesa entrando em contato com o representante comercial do seu estado ou pelo formulário de contato.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Qual o prazo médio de despacho para outros estados?</span>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          Os pedidos com estoque confirmado são faturados e despachados em até 24 a 48 horas úteis através de transportadoras rodoviárias ou frete aéreo conforme a preferência do cliente.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Os reparos de válvulas acompanham esquema técnico de montagem?</span>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          Sim! Nossos jogos de reparo e boletins informativos contêm as referências de montagem e conversão para garantir que o mecânico instale o componente com perfeita estanqueidade.
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Contact & Footer Section -->
-  <footer id="contato">
+    <!-- Footer (Rodapé Oficial) -->
+  <footer class="main-footer">
     <div class="container footer-grid">
-      <!-- Coluna 1: Info & Copyright -->
-      <div class="footer-info">
-        <div class="logo-area" style="margin-bottom: 16px;">
-          <img src="images/logo.png" alt="MF Freios" class="logo-img" style="filter: brightness(0) invert(1);">
-        </div>
-        <p class="footer-about">
-          Especialista em componentes e reparos pneumáticos de freios automotivos da linha pesada. Qualidade, precisão e confiabilidade em cada peça nacional.
-        </p>
-        <p class="footer-copyright">
-          &copy; 2026 MF Freios. Todos os direitos reservados.
-        </p>
+      <div class="footer-col company-col">
+        <img src="images/logo_horizontal.png" alt="MF Freios" class="footer-logo">
+        <p class="company-desc">Fábrica de componentes e jogos de reparo pneumáticos para sistemas de freio a ar da linha pesada.</p>
+        <p class="copyright">© 2026 MF Freios Automotivos. Todos os direitos reservados.</p>
       </div>
 
-      <!-- Coluna 2: Navegação Institucional -->
-      <div class="footer-links-col">
-        <h4>Navegação</h4>
-        <ul>
+      <div class="footer-col">
+        <h4 class="footer-title">Navegação</h4>
+        <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
-          <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
-          <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
-          <li><a href="representantes.html">Representantes</a></li>
-          <li><a href="blog.html">Blog & Informativos</a></li>
+          <li><a href="institucional.html">Institucional</a></li>
+          <li><a href="lancamentos.html">Lançamentos</a></li>
+          <li><a href="produtos.html">Produtos & Catálogos</a></li>
+          <li><a href="qualidade.html">Qualidade</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Institucional & Suporte</h4>
+        <ul class="footer-links">
+          <li><a href="representantes.html">Representantes Comerciais</a></li>
+          <li><a href="blog.html">Blog Técnico</a></li>
           <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
-        </ul>
-      </div>
-
-      <!-- Coluna 3: Qualidade & Compliance -->
-      <div class="footer-links-col">
-        <h4>Compliance & Qualidade</h4>
-        <ul>
-          <li><a href="qualidade.html#certificacoes">Nossa Qualidade</a></li>
-          <li><a href="qualidade.html#transparencia">Responsabilidade Social</a></li>
-          <li><a href="qualidade.html#logistica">Logística Integrada</a></li>
-          <li><a href="institucional.html#lgpd">Canal LGPD</a></li>
           <li><a href="downloads.html">Downloads de Catálogos</a></li>
+          <li><a href="contato.html">Fale Conosco</a></li>
         </ul>
       </div>
 
-      <!-- Coluna 4: Contatos & Localização -->
-      <div class="footer-contacts">
-        <h4>Fale Conosco</h4>
-        <ul class="contacts-list">
-          <li>
-            <span class="contact-icon">📞</span>
-            <div>
-              <strong>Telefones:</strong><br>
-              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> / 
-              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">🟢</span>
-            <div>
-              <strong>WhatsApp Vendas:</strong><br>
-              <a href="https://wa.me/5516997310205" target="_blank" rel="noopener" class="contact-link">(16) 99731-0205</a> / 
-              <a href="https://wa.me/5516996461443" target="_blank" rel="noopener" class="contact-link">(16) 99646-1443</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">✉</span>
-            <div>
-              <strong>E-mail:</strong><br>
-              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">📍</span>
-            <div>
-              <strong>Endereço:</strong><br>
-              <span class="contact-link" style="font-size: 13px;">Av. Dr. José de Paula Eduardo, nº 180 - Distrito Industrial, Monte Alto - SP, CEP: 15910-458</span>
-            </div>
-          </li>
+      <div class="footer-col">
+        <h4 class="footer-title">Contato Comercial</h4>
+        <ul class="footer-links">
+          <li>📍 Monte Alto - SP - Brasil</li>
+          <li>📞 (16) 3243-3222</li>
+          <li>🟢 WhatsApp: (16) 99731-0205</li>
+          <li>✉ vendas.mffreios@gmail.com</li>
         </ul>
       </div>
     </div>

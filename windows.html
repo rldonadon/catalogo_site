@@ -142,21 +142,24 @@
   <div class="bg-blur bg-blur-1"></div>
   <div class="bg-blur bg-blur-2"></div>
 
-  <!-- Utility Bar (Cabeçalho Superior) -->
+    <!-- Utility Bar (Cabeçalho Superior) -->
   <div class="utility-bar">
     <div class="container utility-container">
       <div class="utility-left">
-        <span class="utility-item"><span class="icon">📍</span> Av. Dr. José de Paula Eduardo, 180 - Monte Alto -
-          SP</span>
+        <span class="utility-item"><span class="icon">📍</span> Monte Alto - SP | Indústria Brasileira</span>
         <span class="utility-separator">|</span>
-        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
+        <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222</span>
       </div>
       <div class="utility-right">
-        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205"
-            target="_blank" rel="noopener">WhatsApp Comercial</a></span>
+        <span class="utility-item">
+          <button class="theme-toggle-btn" aria-label="Alternar Tema" title="Alternar Modo Claro / Escuro">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </span>
         <span class="utility-separator">|</span>
-        <span class="utility-item"><span class="icon">✉️</span> <a
-            href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Vendas</a></span>
+        <span class="utility-separator">|</span>
+        <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
       </div>
     </div>
   </div>
@@ -169,41 +172,45 @@
           <img src="images/logo.png" alt="MF Sistemas Automotivos" class="logo-img">
         </a>
       </div>
-      <!-- Menu de Navegação -->
+            <!-- Menu de Navegação -->
       <nav class="nav-menu">
         <ul class="nav-list">
-          <li class="nav-item active"><a href="index.html" class="nav-link">Home</a></li>
-
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          
           <li class="nav-item dropdown">
             <a href="institucional.html" class="nav-link dropdown-toggle">Institucional <span class="arrow">▼</span></a>
             <ul class="dropdown-menu">
               <li><a href="institucional.html#quem-somos">Quem Somos</a></li>
               <li><a href="institucional.html#estrutura">Estrutura Fabril</a></li>
-              <li><a href="institucional.html#respeito">Respeito Ao Cliente</a></li>
+              <li><a href="institucional.html#respeito">Compromisso com o Cliente</a></li>
               <li><a href="institucional.html#lgpd">LGPD</a></li>
             </ul>
           </li>
+
+          <li class="nav-item"><a href="lancamentos.html" class="nav-link">Lançamentos</a></li>
+          
           <li class="nav-item dropdown">
             <a href="produtos.html" class="nav-link dropdown-toggle">Produtos <span class="arrow">▼</span></a>
             <ul class="dropdown-menu">
-              <li><a href="produtos.html#lancamentos">Lançamentos</a></li>
+              <li><a href="produtos.html">Busca de Peças</a></li>
               <li><a href="downloads.html">Downloads de Catálogos</a></li>
             </ul>
           </li>
-
+          
           <li class="nav-item dropdown">
             <a href="qualidade.html" class="nav-link dropdown-toggle">Qualidade <span class="arrow">▼</span></a>
             <ul class="dropdown-menu">
               <li><a href="qualidade.html#certificacoes">Certificações</a></li>
               <li><a href="qualidade.html#transparencia">Responsabilidade E Transparência</a></li>
               <li><a href="qualidade.html#logistica">Logística</a></li>
+              <li><a href="qualidade.html#faq">Perguntas Frequentes</a></li>
             </ul>
           </li>
-
+          
           <li class="nav-item"><a href="representantes.html" class="nav-link">Representantes</a></li>
           <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
           <li class="nav-item"><a href="trabalhe-conosco.html" class="nav-link">Trabalhe Conosco</a></li>
-
+          
           <li class="nav-item dropdown">
             <a href="contato.html" class="nav-link dropdown-toggle">Contato <span class="arrow">▼</span></a>
             <ul class="dropdown-menu">
@@ -217,14 +224,16 @@
   </header>
 
   <!-- Main Download Area -->
-  <section class="windows-hero">
-    <div class="container windows-container">
+  <section class="page-banner">
+    <div class="container">
       <div class="badge-new">💻 Versão Desktop</div>
       <h1>Catálogo Digital para Windows</h1>
-      <p>
-        A versão definitiva para computadores de escritório. Acesse rapidamente todos os códigos, faça buscas
-        instantâneas e veja desenhos técnicos de forma ampliada.
-      </p>
+      <p>A versão definitiva para computadores de escritório. Acesse rapidamente todos os códigos, faça buscas instantâneas e veja desenhos técnicos de forma ampliada.</p>
+    </div>
+  </section>
+
+  <section class="windows-hero" style="padding-top: 40px;">
+    <div class="container windows-container">
 
       <div>
         <a href="https://github.com/rldonadon/Catalogo_Digital_MF_Freios/releases/latest" id="btn-win-direct"
@@ -272,111 +281,50 @@
   </section>
 
   <!-- Footer Section -->
-  <footer id="contato" style="margin-top: 80px;">
+    <!-- Footer (Rodapé Oficial) -->
+  <footer class="main-footer">
     <div class="container footer-grid">
-      <!-- Info Column -->
-      <div class="footer-info">
-        <div class="logo-area">
-          <img src="images/logo.png" alt="MF Sistemas Automotivos" class="logo-img">
-        </div>
-        <p class="footer-about">
-          Especialista em componentes e reparos pneumáticos de freios automotivos industriais. Qualidade e
-          confiabilidade em cada peça.
-        </p>
-        <p class="footer-copyright">
-          &copy; 2026 MF Freios. Todos os direitos reservados.
-        </p>
+      <div class="footer-col company-col">
+        <img src="images/logo_horizontal.png" alt="MF Freios" class="footer-logo">
+        <p class="company-desc">Fábrica de componentes e jogos de reparo pneumáticos para sistemas de freio a ar da linha pesada.</p>
+        <p class="copyright">© 2026 MF Freios Automotivos. Todos os direitos reservados.</p>
       </div>
 
-      <!-- Contacts Column -->
-      <div class="footer-contacts">
-        <h4>Fale Conosco</h4>
-        <ul class="contacts-list">
-          <li>
-            <span class="contact-icon">📞</span>
-            <div>
-              <strong>Telefones:</strong>
-              <a href="tel:1632433222" class="contact-link">(16) 3243-3222</a> /
-              <a href="tel:1632433233" class="contact-link">(16) 3243-3233</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">🟢</span>
-            <div>
-              <strong>WhatsApp Vendas:</strong>
-              <a href="https://wa.me/5516997310205" target="_blank" rel="noopener" class="contact-link">(16) 99731-0205</a> /
-              <a href="https://wa.me/5516996461443" target="_blank" rel="noopener" class="contact-link">(16) 99646-1443</a>
-            </div>
-          </li>
-          <li>
-            <span class="contact-icon">✉</span>
-            <div>
-              <strong>E-mail:</strong>
-              <a href="mailto:vendas.mffreios@gmail.com" class="contact-link">vendas.mffreios@gmail.com</a>
-            </div>
-          </li>
+      <div class="footer-col">
+        <h4 class="footer-title">Navegação</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="institucional.html">Institucional</a></li>
+          <li><a href="lancamentos.html">Lançamentos</a></li>
+          <li><a href="produtos.html">Produtos & Catálogos</a></li>
+          <li><a href="qualidade.html">Qualidade</a></li>
         </ul>
       </div>
 
-      <!-- Address Column -->
-      <div class="footer-address">
-        <h4>Localização</h4>
-        <p class="address-text">
-          Av. Dr. José de Paula Eduardo, nº 180<br>
-          Distrito Industrial - Monte Alto - SP<br>
-          CEP: 15910-458
-        </p>
-        <a href="https://www.google.com/maps/search/Av.+Dr.+José+de+Paula+Eduardo+180+Monte+Alto+SP" target="_blank" rel="noopener"
-          class="btn btn-sm btn-outline btn-block maps-btn">
-          📍 Ver no Google Maps
-        </a>
+      <div class="footer-col">
+        <h4 class="footer-title">Institucional & Suporte</h4>
+        <ul class="footer-links">
+          <li><a href="representantes.html">Representantes Comerciais</a></li>
+          <li><a href="blog.html">Blog Técnico</a></li>
+          <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
+          <li><a href="downloads.html">Downloads de Catálogos</a></li>
+          <li><a href="contato.html">Fale Conosco</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Contato Comercial</h4>
+        <ul class="footer-links">
+          <li>📍 Monte Alto - SP - Brasil</li>
+          <li>📞 (16) 3243-3222</li>
+          <li>🟢 WhatsApp: (16) 99731-0205</li>
+          <li>✉ vendas.mffreios@gmail.com</li>
+        </ul>
       </div>
     </div>
   </footer>
 
-  <!-- Lógica Dinâmica para buscar a última release via GitHub API -->
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      const btnWin = document.getElementById('btn-win-direct');
-      const fileInfo = document.getElementById('file-info-area');
-      const repo = 'rldonadon/Catalogo_Digital_MF_Freios';
-
-      try {
-        // Busca a última release na API do GitHub
-        const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
-        if (!response.ok) {
-          throw new Error('Falha na consulta do GitHub');
-        }
-
-        const releaseData = await response.json();
-
-        // Localiza o asset que termina com .exe
-        const exeAsset = releaseData.assets.find(asset => asset.name.endsWith('.exe'));
-
-        if (exeAsset) {
-          // Atualiza o link do botão para download direto
-          btnWin.href = exeAsset.browser_download_url;
-
-          // Calcula o tamanho em megabytes
-          const sizeMb = (exeAsset.size / (1024 * 1024)).toFixed(1);
-
-          // Formata a data de publicação
-          const pubDate = new Date(releaseData.published_at);
-          const formattedDate = pubDate.toLocaleDateString('pt-BR');
-
-          // Atualiza texto explicativo abaixo do botão
-          fileInfo.innerHTML = `Arquivo: <strong>${exeAsset.name}</strong> (${sizeMb} MB) | Lançado em: ${formattedDate} (Versão: ${releaseData.name || releaseData.tag_name})`;
-        } else {
-          // Fallback se não achar o .exe nas releases
-          fileInfo.innerText = `Versão recomendada: ${releaseData.tag_name || 'Última Release'}`;
-        }
-      } catch (error) {
-        console.error('Erro ao buscar metadados da release:', error);
-        // Fallback passivo
-        fileInfo.innerHTML = 'Instalador padrão de 64 bits para Windows 10/11.';
-      }
-    });
-  </script>
+  <!-- Scripts -->
+  <script src="script.js"></script>
 </body>
-
 </html>
