@@ -4,13 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trabalhe Conosco | MF Freios</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="MF Freios">
+  <meta property="og:title" content="Trabalhe Conosco | MF Freios">
+  <meta property="og:description" content="Faça parte da equipe MF Freios. Cadastre seu currículo em nossa base de talentos e conheça nossas áreas de atuação em Monte Alto-SP.">
+  <meta property="og:image" content="https://rldonadon.github.io/catalogo-mf/logo.png">
   
   <!-- SEO Meta Tags -->
   <meta name="description" content="Faça parte da equipe MF Freios. Cadastre seu currículo em nossa base de talentos e conheça nossas áreas de atuação em Monte Alto-SP.">
   <meta name="keywords" content="Trabalhe Conosco MF Freios, Vagas de Emprego Autopeças, Carreira Metalúrgica Monte Alto, Enviar Currículo MF">
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://rldonadon.github.io/catalogo-mf/logo.png">
+  <link rel="icon" type="image/png" href="images/logo.png">
   
   <!-- Google Fonts - Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,7 +198,7 @@
         <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
       </div>
       <div class="utility-right">
-        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank">WhatsApp Comercial</a></span>
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Comercial</a></span>
         <span class="utility-separator">|</span>
         <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
       </div>
@@ -424,8 +430,8 @@
             <span class="contact-icon">🟢</span>
             <div>
               <strong>WhatsApp Vendas:</strong><br>
-              <a href="https://wa.me/5516997310205" target="_blank" class="contact-link">(16) 99731-0205</a> / 
-              <a href="https://wa.me/5516996461443" target="_blank" class="contact-link">(16) 99646-1443</a>
+              <a href="https://wa.me/5516997310205" target="_blank" rel="noopener" class="contact-link">(16) 99731-0205</a> / 
+              <a href="https://wa.me/5516996461443" target="_blank" rel="noopener" class="contact-link">(16) 99646-1443</a>
             </div>
           </li>
           <li>
@@ -475,23 +481,23 @@
       if (careerForm && container) {
         careerForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          
-          const btn = careerForm.querySelector('button[type="submit"]');
-          btn.innerText = 'Processando e enviando currículo...';
-          btn.disabled = true;
-          
-          setTimeout(() => {
-            container.innerHTML = `
-              <div style="text-align: center; border: 1px solid var(--success); background: var(--success-glow); border-radius: var(--border-radius); padding: 40px 20px;">
-                <div style="font-size: 48px; margin-bottom: 16px;">💼</div>
-                <h3 style="color: var(--success); margin-bottom: 12px; font-size: 22px;">Currículo Enviado!</h3>
-                <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; max-width: 420px; margin: 0 auto 24px auto;">
-                  Agradecemos seu interesse em fazer parte da MF Freios. As informações de seu perfil e seu currículo foram cadastrados em nosso banco de talentos e serão avaliados por nossa equipe de Recursos Humanos.
-                </p>
-                <button onclick="window.location.reload();" class="btn btn-primary btn-sm">Cadastrar Outro Perfil</button>
-              </div>
-            `;
-          }, 1800);
+          const v = (id) => document.getElementById(id).value.trim();
+          const area = document.getElementById('career-area').selectedOptions[0].text;
+          const arq = document.getElementById('career-file').files[0];
+          const texto = 'Olá! Gostaria de enviar meu currículo.\nNome: ' + v('career-name') +
+            '\nE-mail: ' + v('career-email') + '\nTelefone: ' + v('career-phone') +
+            '\nÁrea de interesse: ' + area + '\n\n(Anexe aqui o arquivo do currículo' + (arq ? ': ' + arq.name : '') + ')';
+          const mail = 'mailto:vendas.mffreios@gmail.com?subject=' + encodeURIComponent('Currículo - ' + area + ' - ' + v('career-name')) + '&body=' + encodeURIComponent(texto);
+          window.location.href = mail;
+          container.innerHTML = `
+            <div style="text-align: center; border: 1px solid var(--success); background: var(--success-glow); border-radius: var(--border-radius); padding: 40px 20px;">
+              <div style="font-size: 48px; margin-bottom: 16px;">💼</div>
+              <h3 style="color: var(--success); margin-bottom: 12px; font-size: 22px;">Falta só anexar e enviar o e-mail</h3>
+              <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; max-width: 420px; margin: 0 auto 24px auto;">
+                Abrimos seu e-mail com os dados preenchidos. <strong>Anexe o arquivo do currículo</strong> e envie para vendas.mffreios@gmail.com. Se o e-mail não abriu, toque no botão abaixo.
+              </p>
+              <a href="${mail}" class="btn btn-primary btn-sm">Abrir e-mail</a>
+            </div>`;
         });
       }
     });

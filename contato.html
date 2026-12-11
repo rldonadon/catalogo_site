@@ -4,13 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contato e Localização | MF Freios</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="MF Freios">
+  <meta property="og:title" content="Contato e Localização | MF Freios">
+  <meta property="og:description" content="Entre em contato com a equipe de vendas ou suporte técnico da MF Freios, envie sua mensagem ou localize nossa fábrica em Monte Alto-SP.">
+  <meta property="og:image" content="https://rldonadon.github.io/catalogo-mf/logo.png">
   
   <!-- SEO Meta Tags -->
   <meta name="description" content="Entre em contato com a equipe de vendas ou suporte técnico da MF Freios, envie sua mensagem ou localize nossa fábrica em Monte Alto-SP.">
   <meta name="keywords" content="Contato MF Freios, WhatsApp Vendas MF Freios, Endereço Fábrica MF Freios, Fale Conosco Autopeças">
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://rldonadon.github.io/catalogo-mf/logo.png">
+  <link rel="icon" type="image/png" href="images/logo.png">
   
   <!-- Google Fonts - Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,7 +192,7 @@
         <span class="utility-item"><span class="icon">📞</span> (16) 3243-3222 / 3243-3233</span>
       </div>
       <div class="utility-right">
-        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank">WhatsApp Comercial</a></span>
+        <span class="utility-item"><span class="icon">🟢</span> <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">WhatsApp Comercial</a></span>
         <span class="utility-separator">|</span>
         <span class="utility-item"><span class="icon">✉️</span> <a href="mailto:vendas.mffreios@gmail.com">vendas.mffreios@gmail.com</a></span>
       </div>
@@ -280,13 +286,13 @@
           <div class="channel-card">
             <span class="channel-icon">🟢</span>
             <h3>WhatsApp Vendas</h3>
-            <a href="https://wa.me/5516997310205" target="_blank">(16) 99731-0205</a>
+            <a href="https://wa.me/5516997310205" target="_blank" rel="noopener">(16) 99731-0205</a>
           </div>
           
           <div class="channel-card">
             <span class="channel-icon">🟢</span>
             <h3>WhatsApp Suporte</h3>
-            <a href="https://wa.me/5516996461443" target="_blank">(16) 99646-1443</a>
+            <a href="https://wa.me/5516996461443" target="_blank" rel="noopener">(16) 99646-1443</a>
           </div>
         </div>
 
@@ -411,8 +417,8 @@
             <span class="contact-icon">🟢</span>
             <div>
               <strong>WhatsApp Vendas:</strong><br>
-              <a href="https://wa.me/5516997310205" target="_blank" class="contact-link">(16) 99731-0205</a> / 
-              <a href="https://wa.me/5516996461443" target="_blank" class="contact-link">(16) 99646-1443</a>
+              <a href="https://wa.me/5516997310205" target="_blank" rel="noopener" class="contact-link">(16) 99731-0205</a> / 
+              <a href="https://wa.me/5516996461443" target="_blank" rel="noopener" class="contact-link">(16) 99646-1443</a>
             </div>
           </li>
           <li>
@@ -446,23 +452,24 @@
       if (contactForm && container) {
         contactForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          
-          const btn = contactForm.querySelector('button[type="submit"]');
-          btn.innerText = 'Enviando sua mensagem...';
-          btn.disabled = true;
-          
-          setTimeout(() => {
-            container.innerHTML = `
-              <div style="text-align: center; border: 1px solid var(--success); background: var(--success-glow); border-radius: var(--border-radius); padding: 40px 20px;">
-                <div style="font-size: 48px; margin-bottom: 16px;">✉️</div>
-                <h3 style="color: var(--success); margin-bottom: 12px; font-size: 22px;">Mensagem Enviada!</h3>
-                <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; max-width: 400px; margin: 0 auto 24px auto;">
-                  Agradecemos seu contato. Sua mensagem foi encaminhada ao departamento responsável. Nossa equipe responderá sua solicitação o mais breve possível no e-mail ou telefone informado.
-                </p>
-                <button onclick="window.location.reload();" class="btn btn-primary btn-sm">Enviar Nova Mensagem</button>
-              </div>
-            `;
-          }, 1500);
+          const v = (id) => document.getElementById(id).value.trim();
+          const assunto = document.getElementById('contact-subject').selectedOptions[0].text;
+          const texto = 'Olá, sou ' + v('contact-name') + '.\nAssunto: ' + assunto +
+            '\nE-mail: ' + v('contact-email') + '\nTelefone: ' + v('contact-phone') +
+            '\n\n' + v('contact-message');
+          const link = 'https://wa.me/5516997310205?text=' + encodeURIComponent(texto);
+          const mail = 'mailto:vendas.mffreios@gmail.com?subject=' + encodeURIComponent(assunto + ' - ' + v('contact-name')) + '&body=' + encodeURIComponent(texto);
+          window.open(link, '_blank', 'noopener');
+          container.innerHTML = `
+            <div style="text-align: center; border: 1px solid var(--success); background: var(--success-glow); border-radius: var(--border-radius); padding: 40px 20px;">
+              <div style="font-size: 48px; margin-bottom: 16px;">💬</div>
+              <h3 style="color: var(--success); margin-bottom: 12px; font-size: 22px;">Falta só enviar no WhatsApp</h3>
+              <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; max-width: 420px; margin: 0 auto 24px auto;">
+                Abrimos o WhatsApp com a sua mensagem pronta. Toque em enviar para ela chegar à nossa equipe. Se não abriu, use os botões abaixo.
+              </p>
+              <a href="${link}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Abrir WhatsApp</a>
+              <a href="${mail}" class="btn btn-outline btn-sm">Enviar por e-mail</a>
+            </div>`;
         });
       }
     });
