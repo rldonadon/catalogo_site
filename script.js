@@ -1203,7 +1203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fileInfo = document.getElementById('file-info-area');
     if (!btnWin) return;
 
-    const repo = 'rldonadon/Catalogo_Digital_MF_Freios';
+    const repo = 'rldonadon/Catalogo_MF_Sistemas';
     try {
       const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
       if (response.ok) {

@@ -32,6 +32,6 @@ Não coloque senhas, chaves ou dados internos do ERP aqui: o repositório do sit
 - **Imagens**: mantenha cada imagem com até cerca de 1–2 MB (banners com 1920 px de largura). Imagens grandes deixam o site lento no celular.
 - **Links do app** (`script.js`, objeto `CONFIG`): o app para iPhone, os informativos e o Android apontam para
   `rldonadon.github.io/catalogo-mf` e para o Google Play; o instalador do Windows aponta para as Releases do GitHub
-  `rldonadon/Catalogo_Digital_MF_Freios`.
+  `rldonadon/Catalogo_MF_Sistemas`.
 - **Endereço definitivo**: quando existir, configurar em Settings → Pages → Custom domain do repositório do site
   e depois acrescentar `sitemap.xml` e o endereço canônico nas páginas.
